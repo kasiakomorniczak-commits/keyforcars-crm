@@ -36,7 +36,8 @@ PRONUNCIATION = {"Key24": "Key vierentwintig", "KEY24": "Key vierentwintig", "CR
                  "QR-code": "Q R code", "QR": "Q R", "Bak- en locatie-etiket": "Bak en locatie etiket",
                  "SKU": "S K U", "A-03": "A nul drie",
                  "EAN": "E A N", "147": "honderdzevenenveertig", "ALRK05": "A L R K nul vijf", "chip": "tsjip",
-                 "Z-rapporten": "zet rapporten", "Z-rapport": "zet rapport", "btw": "bee tee wee"}
+                 "Z-rapporten": "zet rapporten", "Z-rapport": "zet rapport", "btw": "bee tee wee",
+                 "Proefrun": "proefrun", "proefrun": "proefrun"}
 
 
 class VoiceError(RuntimeError):

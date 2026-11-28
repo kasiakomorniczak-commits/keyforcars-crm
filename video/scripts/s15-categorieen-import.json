@@ -1,0 +1,189 @@
+{
+ "slug": "s15-categorieen-import",
+ "title": {
+  "nl": "Categorieën, import en export",
+  "en": "Categories, import and export"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "sku": "ALRK03",
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24. In deze video leer je categorieën beheren en artikelen importeren en exporteren.",
+   "en": "Welcome to Key24. In this video you learn to manage categories and to import and export items."
+  },
+  {
+   "id": "tree",
+   "steps": [
+    {
+     "click": "text=Boom"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "nl": "Onder Categorieën staan je artikelgroepen als een boom. Elke categorie heeft een btw-tarief en een standaardmarge.",
+   "en": "Under Categories your item groups are shown as a tree. Every category has a VAT rate and a default margin.",
+   "chapter": "Categorieën",
+   "chapterNo": 1,
+   "url": "/admin/artikelbeheer/categorieen",
+   "trim": 2.0
+  },
+  {
+   "id": "edit",
+   "steps": [
+    {
+     "click": "button:text-is(\"Bewerken\") >> nth=0"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "fill": [
+      "input[id^=\"margin-\"], input[name^=\"margin-\"]",
+      "45"
+     ]
+    },
+    {
+     "click": "button:text-is(\"Opslaan\") >> nth=0"
+    },
+    {
+     "wait": 2000
+    }
+   ],
+   "nl": "Kies Bewerken om de naam, de btw en de standaardmarge aan te passen. Met die marge stelt Bulk bewerken verkoopprijzen voor.",
+   "en": "Choose Edit to change the name, the VAT and the default margin. Bulk edit uses that margin to suggest sale prices.",
+   "chapter": "Bewerken",
+   "chapterNo": 2
+  },
+  {
+   "id": "sub",
+   "steps": [
+    {
+     "click": "button:text-is(\"Sub\") >> nth=0"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "fill": [
+      "input[id^=\"child-\"], input[name^=\"child-\"]",
+      "Behuizingen"
+     ]
+    },
+    {
+     "click": "input[id^=\"child-\"], input[name^=\"child-\"] >> xpath=following::button[1]"
+    },
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Met Sub maak je een subcategorie, bijvoorbeeld Behuizingen onder Alfa Romeo. Verplaatsen, samenvoegen en verwijderen staan ernaast.",
+   "en": "With Sub you create a subcategory, for example Cases under Alfa Romeo. Move, merge and delete are right next to it.",
+   "chapter": "Subcategorie",
+   "chapterNo": 3
+  },
+  {
+   "id": "import",
+   "steps": [
+    {
+     "chooseFile": [
+      "#import-file",
+      "/home/user/keyforcars-crm/video/assets/import/inkoopprijzen-alfa.csv"
+     ]
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": "button:has-text(\"Proefrun\")"
+    },
+    {
+     "wait": 3500
+    }
+   ],
+   "nl": "Veel artikelen tegelijk bijwerken? Kies een CSV- of Excelbestand en doe eerst een proefrun. Je ziet dan precies wat er verandert.",
+   "en": "Updating many items at once? Choose a CSV or Excel file and choose Dry run. You first see exactly what changes.",
+   "chapter": "Importeren",
+   "chapterNo": 4,
+   "url": "/admin/artikelbeheer/import"
+  },
+  {
+   "id": "apply",
+   "steps": [
+    {
+     "click": "button:has-text(\"Toepassen\")"
+    },
+    {
+     "wait": 3000
+    }
+   ],
+   "nl": "Klopt het? Kies Toepassen. Alles wordt in één keer geschreven, en hetzelfde bestand twee keer toepassen verandert niets.",
+   "en": "Looks right? Choose Apply. Everything is written in one go, and applying the same file twice changes nothing.",
+   "chapter": "Toepassen",
+   "chapterNo": 5
+  },
+  {
+   "id": "export",
+   "steps": [
+    {
+     "click": "text=\"Exporteren\""
+    },
+    {
+     "wait": 1800
+    }
+   ],
+   "nl": "Onder Exporteren download je je artikelen als CSV of Excel. Na het bewerken kun je dat bestand direct weer importeren.",
+   "en": "Under Export you download your items as CSV or Excel. After editing you can import that file straight back.",
+   "chapter": "Exporteren",
+   "chapterNo": 6
+  },
+  {
+   "id": "mistakes",
+   "type": "card",
+   "nl": "Drie tips. Geef elke categorie een standaardmarge. Doe altijd eerst een proefrun voordat je importeert. En begin met een export, dan heb je meteen de juiste kolommen.",
+   "en": "Three tips. Give every category a default margin. Always do a dry run before you import. And start from an export, so you have the right columns straight away.",
+   "chapter": "Drie tips",
+   "chapterNo": 7,
+   "heading": "Drie tips voor categorieën en import.",
+   "items": [
+    "Geef elke categorie een standaardmarge.",
+    "Doe altijd eerst een proefrun.",
+    "Begin met een export voor de juiste kolommen."
+   ],
+   "headingEn": "Three tips for categories and import.",
+   "itemsEn": [
+    "Give every category a default margin.",
+    "Always do a dry run first.",
+    "Start from an export for the right columns."
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "avatar",
+   "nl": "Samengevat: beheer je categorieën met btw en marge, en werk veel artikelen tegelijk bij met eerst een proefrun en dan Toepassen. Volgende video: leveranciers.",
+   "en": "In short: manage your categories with VAT and margin, and update many items at once with a dry run and Apply. Next video: suppliers."
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "seconds": 3.8,
+   "nl": "Volgende video: leveranciers.",
+   "en": "Next video: suppliers."
+  }
+ ],
+ "brand": {
+  "name": "KEY24",
+  "purple": "#541554",
+  "purpleDark": "#421043",
+  "cream": "#f4ede4",
+  "paper": "#faf7f2",
+  "lilac": "#ead7eb",
+  "ink": "#1d1c1d",
+  "grey": "#615a62"
+ }
+}
