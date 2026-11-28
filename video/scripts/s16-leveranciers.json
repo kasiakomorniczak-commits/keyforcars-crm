@@ -1,0 +1,209 @@
+{
+ "slug": "s16-leveranciers",
+ "title": {
+  "nl": "Leveranciers: facturen en betalingen",
+  "en": "Suppliers: invoices and payments"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "sku": "ALRK03",
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24. In deze video leer je je leveranciers beheren, met hun facturen en betalingen.",
+   "en": "Welcome to Key24. In this video you learn to manage your suppliers: invoices and payments."
+  },
+  {
+   "id": "list",
+   "steps": [
+    {
+     "click": "text=Te betalen (saldo)"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "text=In bestelling"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "nl": "Op de pagina Leveranciers zie je wat je nog moet betalen, wat vervallen is en wat er nog in bestelling staat.",
+   "en": "Under Suppliers you see what you still have to pay, what is overdue and what is still on order.",
+   "chapter": "Overzicht",
+   "chapterNo": 1,
+   "url": "/admin/leveranciers",
+   "trim": 2.0
+  },
+  {
+   "id": "open",
+   "steps": [
+    {
+     "click": "main a:has-text(\"KeyDIY Europe\")"
+    },
+    {
+     "wait": 4000
+    }
+   ],
+   "nl": "Open een leverancier. Bovenaan staan de knoppen voor een nieuwe inkooporder, een factuur of een betaling.",
+   "en": "Open a supplier. At the top are the buttons for a new purchase order, an invoice or a payment.",
+   "chapter": "Leverancier openen",
+   "chapterNo": 2
+  },
+  {
+   "id": "articles",
+   "steps": [
+    {
+     "click": "[role=tab]:has-text(\"Artikelen en prijzen\")"
+    },
+    {
+     "wait": 2000
+    }
+   ],
+   "nl": "Onder Artikelen en prijzen staan de artikelen van deze leverancier, met de afgesproken en de laatst betaalde prijs.",
+   "en": "Under Items and prices are this supplier's items, with the agreed and the last paid price.",
+   "chapter": "Artikelen en prijzen",
+   "chapterNo": 3
+  },
+  {
+   "id": "invoice",
+   "steps": [
+    {
+     "click": "[role=tab]:has-text(\"Inkooporders\")"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "[role=tabpanel] button:has-text(\"Factuur boeken\")"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "fill": [
+      "#pi-amount",
+      "447,70"
+     ]
+    },
+    {
+     "fill": [
+      "#pi-vat",
+      "77,70"
+     ]
+    },
+    {
+     "click": "[role=dialog] button:has-text(\"Boeken\")"
+    },
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Is de factuur binnen? Kies bij de order Factuur boeken. Vul het totaal en de btw in en kies Boeken.",
+   "en": "Has the invoice arrived? Choose Book invoice at the order. Enter the total and the VAT and choose Book.",
+   "chapter": "Factuur boeken",
+   "chapterNo": 4
+  },
+  {
+   "id": "saldo",
+   "steps": [
+    {
+     "click": "[role=tab]:has-text(\"Saldo\")"
+    },
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Onder Saldo zie je wat je deze leverancier nog moet betalen, verdeeld naar vervaldatum.",
+   "en": "Under Balance you see what you still owe this supplier, split by due date.",
+   "chapter": "Saldo",
+   "chapterNo": 5
+  },
+  {
+   "id": "pay",
+   "steps": [
+    {
+     "click": "button:has-text(\"Betaling boeken\")"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "fill": [
+      "#sp-amount",
+      "447,70"
+     ]
+    },
+    {
+     "fill": [
+      "#sp-note",
+      "Bankoverschrijving"
+     ]
+    },
+    {
+     "click": "[role=dialog] button:has-text(\"Boeken\")"
+    },
+    {
+     "wait": 2500
+    },
+    {
+     "click": "[role=tab]:has-text(\"Saldo\")"
+    },
+    {
+     "wait": 2000
+    }
+   ],
+   "nl": "Heb je betaald? Kies Betaling boeken, vul het bedrag in en kies Boeken. Het saldo staat weer op nul.",
+   "en": "Have you paid? Choose Book payment, enter the amount and choose Book. The balance is back to zero.",
+   "chapter": "Betaling boeken",
+   "chapterNo": 6
+  },
+  {
+   "id": "mistakes",
+   "type": "card",
+   "nl": "Drie tips. Boek een factuur altijd bij de juiste inkooporder. Controleer het totaal en de btw met de factuur van de leverancier. En kijk elke week bij Vervallen wat er betaald moet worden.",
+   "en": "Three tips. Always book an invoice on the right purchase order. Check the total and VAT against the supplier invoice. And check Overdue every week to see what has to be paid.",
+   "chapter": "Drie tips",
+   "chapterNo": 7,
+   "heading": "Drie tips voor leveranciers.",
+   "items": [
+    "Boek een factuur bij de juiste inkooporder.",
+    "Controleer totaal en btw met de factuur.",
+    "Kijk elke week bij Vervallen."
+   ],
+   "headingEn": "Three tips for suppliers.",
+   "itemsEn": [
+    "Book an invoice on the right purchase order.",
+    "Check total and VAT against the invoice.",
+    "Check Overdue every week."
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "avatar",
+   "nl": "Samengevat: open de leverancier, boek de factuur bij de order, controleer het saldo en boek de betaling. Volgende video: verzending.",
+   "en": "In short: open the supplier, book the invoice on the order, check the balance and book the payment. Next video: shipping."
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "seconds": 3.8,
+   "nl": "Volgende video: verzending.",
+   "en": "Next video: shipping."
+  }
+ ],
+ "brand": {
+  "name": "KEY24",
+  "purple": "#541554",
+  "purpleDark": "#421043",
+  "cream": "#f4ede4",
+  "paper": "#faf7f2",
+  "lilac": "#ead7eb",
+  "ink": "#1d1c1d",
+  "grey": "#615a62"
+ }
+}
