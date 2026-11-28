@@ -1,0 +1,177 @@
+{
+ "slug": "s14-artikelbeheer",
+ "title": {
+  "nl": "Artikelbeheer: datakwaliteit en bulk bewerken",
+  "en": "Item management: data quality and bulk editing"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "sku": "ALRK03",
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24. In deze video leer je je artikelen op orde brengen met Datakwaliteit en Bulk bewerken.",
+   "en": "Welcome to Key24. In this video you learn to get your items in order with Data quality and Bulk editing."
+  },
+  {
+   "id": "quality",
+   "steps": [
+    {
+     "click": "a[href$=\"issue=no_category\"]"
+    },
+    {
+     "wait": 1500
+    },
+    {
+     "click": "a[href$=\"issue=no_price\"]"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "nl": "Onder Datakwaliteit zie je welke artikelen aandacht nodig hebben: zonder barcode, zonder categorie, zonder prijs of met negatieve voorraad.",
+   "en": "Under Data quality you see which items need attention: without a barcode, without a category, without a price or with negative stock.",
+   "chapter": "Datakwaliteit",
+   "chapterNo": 1,
+   "url": "/admin/artikelbeheer/kwaliteit",
+   "trim": 2.0
+  },
+  {
+   "id": "filter",
+   "steps": [
+    {
+     "select": [
+      "#bulk-issue",
+      "Zonder verkoopprijs"
+     ]
+    },
+    {
+     "wait": 2000
+    }
+   ],
+   "nl": "Ga naar Bulk bewerken en filter op hetzelfde probleem, bijvoorbeeld Zonder verkoopprijs.",
+   "en": "Go to Bulk edit and filter on the same issue, for example Without sale price.",
+   "chapter": "Bulk bewerken",
+   "chapterNo": 2,
+   "url": "/admin/artikelbeheer/bulk"
+  },
+  {
+   "id": "inline",
+   "steps": [
+    {
+     "fill": [
+      "main table tbody tr >> nth=0 >> input[aria-label=\"Verkoopprijs\"]",
+      "24,95"
+     ]
+    },
+    {
+     "fill": [
+      "main table tbody tr >> nth=0 >> input[aria-label=\"Inkoopprijs\"]",
+      "9,50"
+     ]
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "nl": "Pas de velden direct in de tabel aan, zoals de verkoopprijs en de inkoopprijs.",
+   "en": "Change the fields right in the table, such as the sale price and the purchase price.",
+   "chapter": "In de tabel",
+   "chapterNo": 3
+  },
+  {
+   "id": "selection",
+   "steps": [
+    {
+     "click": "main table tbody tr >> nth=1 >> input[type=checkbox]"
+    },
+    {
+     "click": "main table tbody tr >> nth=2 >> input[type=checkbox]"
+    },
+    {
+     "click": "main table tbody tr >> nth=3 >> input[type=checkbox]"
+    },
+    {
+     "wait": 600
+    },
+    {
+     "fill": [
+      "#set-min",
+      "2"
+     ]
+    },
+    {
+     "click": "#set-min >> xpath=following::button[1]"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "nl": "Of selecteer meerdere artikelen en zet in één keer een categorie, een status of een minimumvoorraad.",
+   "en": "Or select several items and set a category, a status or a minimum stock in one go.",
+   "chapter": "Meerdere tegelijk",
+   "chapterNo": 4
+  },
+  {
+   "id": "save",
+   "steps": [
+    {
+     "click": "button:has-text(\"Opslaan (\")"
+    },
+    {
+     "wait": 3000
+    }
+   ],
+   "nl": "Er wordt niets geschreven tot je Opslaan kiest. Dan worden alle wijzigingen samen opgeslagen, of geen enkele.",
+   "en": "Nothing is written until you choose Save. Then all changes are saved together, or none at all.",
+   "chapter": "Opslaan",
+   "chapterNo": 5
+  },
+  {
+   "id": "mistakes",
+   "type": "card",
+   "nl": "Drie tips. Begin bij Datakwaliteit en werk de lijst elke week af. Controleer je wijzigingen voordat je opslaat. En geef elk artikel een inkoopprijs, dan kloppen marge en voorraadwaarde.",
+   "en": "Three tips. Start at Data quality and work through the list every week. Check your changes before you save. And give every item a purchase price, so margin and stock value are right.",
+   "chapter": "Drie tips",
+   "chapterNo": 6,
+   "heading": "Drie tips voor artikelbeheer.",
+   "items": [
+    "Werk Datakwaliteit elke week af.",
+    "Controleer je wijzigingen voordat je opslaat.",
+    "Geef elk artikel een inkoopprijs."
+   ],
+   "headingEn": "Three tips for item management.",
+   "itemsEn": [
+    "Work through Data quality every week.",
+    "Check your changes before you save.",
+    "Give every item a purchase price."
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "avatar",
+   "nl": "Samengevat: zoek problemen in Datakwaliteit, los ze op in Bulk bewerken en kies Opslaan. Volgende video: categorieën en import.",
+   "en": "In short: find issues in Data quality, fix them in Bulk edit and choose Save. Next video: categories and import."
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "seconds": 3.8,
+   "nl": "Volgende video: categorieën en import.",
+   "en": "Next video: categories and import."
+  }
+ ],
+ "brand": {
+  "name": "KEY24",
+  "purple": "#541554",
+  "purpleDark": "#421043",
+  "cream": "#f4ede4",
+  "paper": "#faf7f2",
+  "lilac": "#ead7eb",
+  "ink": "#1d1c1d",
+  "grey": "#615a62"
+ }
+}
