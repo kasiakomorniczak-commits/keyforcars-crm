@@ -1,0 +1,236 @@
+{
+ "slug": "s13-montage",
+ "title": {
+  "nl": "Montage: één product uit onderdelen",
+  "en": "Assembly: one product from parts"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "sku": "ALRK03",
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24. In deze video leer je met Montage één product maken uit onderdelen.",
+   "en": "Welcome to Key24. In this video you learn to make one product from parts with Assembly."
+  },
+  {
+   "id": "overview",
+   "steps": [
+    {
+     "click": "text=Nieuwe montage"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "nl": "Met Montage maak je één product uit onderdelen, bijvoorbeeld een complete afstandsbediening uit een printplaat en een behuizing. De onderdelen gaan van hun plank af en het product komt op zijn plank, in één keer.",
+   "en": "With Assembly you make one product from parts, for example a complete remote from a circuit board and a case. The parts leave their shelf and the product goes onto its shelf, in one go.",
+   "chapter": "Wat is montage",
+   "chapterNo": 1,
+   "url": "/admin/voorraad/montage",
+   "trim": 2.0
+  },
+  {
+   "id": "product",
+   "steps": [
+    {
+     "fill": [
+      "#mo-output",
+      "BMRK03"
+     ]
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "main button:has-text(\"BMRK03\")"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "fill": [
+      "#mo-shelf",
+      "B-02"
+     ]
+    },
+    {
+     "fill": [
+      "#mo-box",
+      "05"
+     ]
+    },
+    {
+     "fill": [
+      "#mo-qty",
+      "1"
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "nl": "Kies eerst het product dat je maakt, de stelling en bak waar het komt te liggen, en het aantal.",
+   "en": "First choose the product you make, the shelf and bin where it goes, and the quantity.",
+   "chapter": "Product kiezen",
+   "chapterNo": 2
+  },
+  {
+   "id": "parts",
+   "steps": [
+    {
+     "fill": [
+      "#mo-part",
+      "BMRB03"
+     ]
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "main button:has-text(\"BMRB03\")"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "fill": [
+      "main table input[placeholder=\"Stelling\"], main table input[aria-label=\"Stelling\"] >> nth=0",
+      "B-02"
+     ]
+    },
+    {
+     "fill": [
+      "main table input[placeholder=\"Bak\"], main table input[aria-label=\"Bak\"] >> nth=0",
+      "03"
+     ]
+    },
+    {
+     "fill": [
+      "#mo-part",
+      "BMRC05"
+     ]
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "click": "main button:has-text(\"BMRC05\")"
+    },
+    {
+     "wait": 800
+    },
+    {
+     "fill": [
+      "main table input[placeholder=\"Stelling\"], main table input[aria-label=\"Stelling\"] >> nth=1",
+      "B-02"
+     ]
+    },
+    {
+     "fill": [
+      "main table input[placeholder=\"Bak\"], main table input[aria-label=\"Bak\"] >> nth=1",
+      "04"
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "nl": "Voeg dan de onderdelen toe. Geef bij elk onderdeel aan van welke stelling en bak het komt.",
+   "en": "Then add the parts. For each part, enter the shelf and bin it comes from.",
+   "chapter": "Onderdelen",
+   "chapterNo": 3
+  },
+  {
+   "id": "cost",
+   "steps": [
+    {
+     "fill": [
+      "#mo-labour",
+      "12,50"
+     ]
+    },
+    {
+     "wait": 800
+    },
+    {
+     "click": "text=Kostprijs per stuk"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "nl": "Vul eventueel de arbeid in. De kostprijs per stuk wordt meteen berekend.",
+   "en": "Fill in the labour if you like. The cost per piece is calculated at once.",
+   "chapter": "Kostprijs",
+   "chapterNo": 4
+  },
+  {
+   "id": "mount",
+   "steps": [
+    {
+     "click": "button:has-text(\"Monteren\")"
+    },
+    {
+     "wait": 3000
+    },
+    {
+     "click": "text=Laatste montages"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "nl": "Kies Monteren. Ontbreekt er een onderdeel op de plank, dan wordt er niets geboekt. De montage staat daarna onder Laatste montages.",
+   "en": "Choose Assemble. If a part is missing from the shelf, nothing is booked. The assembly then appears under Latest assemblies.",
+   "chapter": "Monteren",
+   "chapterNo": 5
+  },
+  {
+   "id": "mistakes",
+   "type": "card",
+   "nl": "Drie tips. Controleer eerst of alle onderdelen echt op de plank liggen. Kies de juiste bak voor elk onderdeel. En vul een inkoopprijs in bij je onderdelen, dan klopt de kostprijs.",
+   "en": "Three tips. First check that all parts are really on the shelf. Choose the right bin for each part. And give your parts a purchase price, so the cost price is right.",
+   "chapter": "Drie tips",
+   "chapterNo": 6,
+   "heading": "Drie tips voor montage.",
+   "items": [
+    "Controleer eerst of alle onderdelen op de plank liggen.",
+    "Kies de juiste bak voor elk onderdeel.",
+    "Geef onderdelen een inkoopprijs, dan klopt de kostprijs."
+   ],
+   "headingEn": "Three tips for assembly.",
+   "itemsEn": [
+    "First check that all parts are on the shelf.",
+    "Choose the right bin for each part.",
+    "Give parts a purchase price so the cost is right."
+   ]
+  },
+  {
+   "id": "outro",
+   "type": "avatar",
+   "nl": "Samengevat: kies het product, voeg de onderdelen toe met hun bak, controleer de kostprijs en kies Monteren. Volgende video: artikelbeheer.",
+   "en": "In short: choose the product, add the parts with their bin, check the cost price and choose Assemble. Next video: item management."
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "seconds": 3.8,
+   "nl": "Volgende video: artikelbeheer.",
+   "en": "Next video: item management."
+  }
+ ],
+ "brand": {
+  "name": "KEY24",
+  "purple": "#541554",
+  "purpleDark": "#421043",
+  "cream": "#f4ede4",
+  "paper": "#faf7f2",
+  "lilac": "#ead7eb",
+  "ink": "#1d1c1d",
+  "grey": "#615a62"
+ }
+}
