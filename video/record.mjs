@@ -14,7 +14,7 @@ if (!slug) throw new Error('usage: node video/record.mjs <slug> [--live]');
 const live = flags.includes('--live');
 const base = process.env.VIDEO_BASE ?? 'http://127.0.0.1:3017';
 const script = JSON.parse(readFileSync(`video/scripts/${slug}.json`, 'utf8'));
-const brand = { purple: '#541554', purpleHover: '#421043', lilac: '#ead7eb', ...script.brand };
+const brand = { purple: '#541554', purpleHover: '#421043', lilac: '#ead7eb', ...script.brand, css: script.css ?? '' }; // `css`: extra rules for this film, e.g. hide a setup panel
 const out = `video/out/${slug}`;
 mkdirSync(out, { recursive: true });
 // Record outside the project: the Next.js dev server watches the project folder and reloads the page when files change in it, which wipes the form mid-take.
@@ -70,7 +70,8 @@ await page.addInitScript((b) => {
     #__cursor.down svg{transform:scale(.82)}
     .__ripple{position:fixed;z-index:2147483646;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
       border:5px solid ${b.purple};background:${b.purple}33;animation:__ripple .65s ease-out forwards}
-    @keyframes __ripple{from{transform:scale(.4);opacity:.95}to{transform:scale(3.4);opacity:0}}`;
+    @keyframes __ripple{from{transform:scale(.4);opacity:.95}to{transform:scale(3.4);opacity:0}}
+    ${b.css}`;
   const attach = () => (document.documentElement ? document.documentElement.append(style) : setTimeout(attach, 10));
   attach();
 

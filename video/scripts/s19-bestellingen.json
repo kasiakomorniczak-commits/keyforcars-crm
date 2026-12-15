@@ -1,0 +1,193 @@
+{
+ "slug": "s19-bestellingen",
+ "title": {
+  "nl": "Bestellingen: alles uit je webshops",
+  "en": "Orders: everything from your web shops"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "css": ".max-md\\:order-last{display:none!important} p.border-dashed{display:none!important}",
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24.",
+   "tail": {"nl": "Vandaag gaat het over bestellingen uit je webshops.", "en": "Today is about the orders from your web shops."},
+   "en": "Welcome to Key24."
+  },
+  {
+   "id": "list",
+   "steps": [
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Onder Bestellingen staan alle bestellingen uit je webshops, de nieuwste bovenaan. Nieuwe bestellingen verschijnen vanzelf. Per bestelling zie je de producten, het bedrag en de status.",
+   "en": "Under Orders are all orders from your web shops, newest first. New orders appear by themselves. For each order you see the products, the amount and the status.",
+   "chapter": "Overzicht",
+   "chapterNo": 1,
+   "url": "/admin/orders",
+   "trim": 2.0
+  },
+  {
+   "id": "filter",
+   "steps": [
+    {
+     "click": "a:has-text(\"keyforcars.nl\")"
+    },
+    {
+     "wait": 1800
+    },
+    {
+     "click": "a:has-text(\"In behandeling\")"
+    },
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Filter op webshop of op status. In behandeling is betaald, maar nog niet verzonden. Te picken betekent dat het magazijn nog aan de slag moet.",
+   "en": "Filter by web shop or by status. Processing means paid but not shipped yet. To pick means the warehouse still has work to do.",
+   "chapter": "Filteren",
+   "chapterNo": 2
+  },
+  {
+   "id": "search",
+   "steps": [
+    {
+     "fill": [
+      "input[name=q]",
+      "79576"
+     ]
+    },
+    {
+     "press": "Enter"
+    },
+    {
+     "wait": 2000
+    },
+    {
+     "click": "td a:has-text(\"#79576\")"
+    },
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Belt een klant over een bestelling? Zoek op het ordernummer of op een artikelcode en open de bestelling.",
+   "en": "A customer calls about an order? Search by the order number or by an article code and open the order.",
+   "chapter": "Zoeken",
+   "chapterNo": 3
+  },
+  {
+   "id": "detail",
+   "steps": [
+    {
+     "wait": 4000
+    }
+   ],
+   "nl": "Bovenaan staan het verzendadres, wanneer er betaald is en het totaal, met en zonder btw.",
+   "en": "At the top are the shipping address, when it was paid and the total, with and without VAT.",
+   "chapter": "De bestelling",
+   "chapterNo": 4
+  },
+  {
+   "id": "lines",
+   "steps": [
+    {
+     "wait": 7000
+    }
+   ],
+   "nl": "Per regel zie je de plek in het magazijn en wat er gereserveerd is. Gereserveerd betekent dat de voorraad voor deze klant vastligt. Tekort betekent dat er niets op voorraad is. Is er ook niets besteld, bestel het dan bij via Inkoop.",
+   "en": "For each line you see the place in the warehouse and what is reserved. Reserved means the stock is held for this customer. Short means nothing is in stock. If nothing is ordered, order it via Purchasing.",
+   "chapter": "Regels en voorraad",
+   "chapterNo": 5
+  },
+  {
+   "id": "ship",
+   "steps": [
+    {
+     "wait": 5000
+    }
+   ],
+   "nl": "Verzenden kan pas als alles gereserveerd en gepickt is. Naast de knop staat wat eerst moet gebeuren. Picken en verzenden zag je in de video over de picklijst.",
+   "en": "Shipping is only possible once everything is reserved and picked. Next to the button it says what has to happen first. You saw picking and shipping in the video about the pick list.",
+   "chapter": "Verzenden",
+   "chapterNo": 6
+  },
+  {
+   "id": "note",
+   "steps": [
+    {
+     "fill": [
+      "textarea",
+      "Klant gebeld: KIA-behuizing volgt later."
+     ]
+    },
+    {
+     "click": "button:has-text(\"Opslaan\")"
+    },
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Onderaan zet je een notitie. Die is alleen voor kantoor, de klant ziet hem niet.",
+   "en": "At the bottom you add a note. It is for the office only, the customer does not see it.",
+   "chapter": "Notitie",
+   "chapterNo": 7
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Begin de dag met het filter In behandeling. Los een tekort meteen op via Inkoop. En zet afspraken met de klant altijd in de notitie.",
+   "en": "Three tips. Start the day with the Processing filter. Solve a shortage straight away via Purchasing. And always put agreements with the customer in the note.",
+   "chapter": "Drie tips",
+   "chapterNo": 8,
+   "heading": "Drie tips voor bestellingen.",
+   "items": [
+    "Begin de dag met In behandeling.",
+    "Los een tekort meteen op via Inkoop.",
+    "Zet afspraken altijd in de notitie."
+   ],
+   "headingEn": "Three tips for orders.",
+   "itemsEn": [
+    "Start the day with Processing.",
+    "Solve a shortage straight away via Purchasing.",
+    "Always put agreements in the note."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat: filter of zoek de bestelling, controleer de regels en de voorraad, en houd afspraken bij in de notitie.",
+   "en": "In short: filter or search for the order, check the lines and the stock, and keep agreements in the note.",
+   "heading": "Samengevat",
+   "items": [
+    "Filteren of zoeken.",
+    "Regels en voorraad controleren.",
+    "Afspraken in de notitie."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Filter or search.",
+    "Check the lines and the stock.",
+    "Agreements in the note."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Tot de volgende video:",
+   "en": "See you in the next video:"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "voice": true,
+   "voiceAt": 0,
+   "nl": "Volgende video: werkplaatsagenda.",
+   "en": "Next video: workshop calendar.",
+   "seconds": 3.8
+  }
+ ]
+}
