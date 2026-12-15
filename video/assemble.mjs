@@ -193,7 +193,8 @@ const plate = join(tmp, 'plate.png');
 await still(`<div style="position:absolute;left:10px;top:12px;width:236px;height:56px;background:#fafafa;border-radius:10px;display:flex;align-items:center;padding-left:14px;gap:12px">
   <div class="wm" style="font-size:34px">${brand.name}</div><div style="font-size:13px;font-weight:600;letter-spacing:.16em;color:${brand.grey};margin-top:6px">CRM</div></div>`, plate);
 // Step number under the logo (upper left).
-const tag = (scene, file) => still(`<div style="position:absolute;left:24px;top:84px;display:flex;align-items:stretch;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.28)">
+// A scene without its own chapter continues the previous one: no badge.
+const tag = (scene, file) => still(!scene.chapter ? '' : `<div style="position:absolute;left:24px;top:84px;display:flex;align-items:stretch;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.28)">
   <div style="background:${brand.purple};color:#fff;padding:12px 20px;font-size:34px;font-weight:700">${String(scene.chapterNo).padStart(2, '0')}</div>
   <div style="background:#fff;color:${brand.purple};padding:12px 26px;font-size:34px;font-weight:700;letter-spacing:-.01em">${scene.chapter}</div></div>`, file);
 
@@ -264,7 +265,8 @@ for (const scene of script.scenes) {
     const trim = scene.trim ?? 0; // seconds of page load/cosmetics warm-up to cut from the start of the footage
     const start = marks[i].at + trim, len = marks[i + 1].at - start, voice = dur(vo) + 0.5;
     // Footage shorter than the voice: slow it down (at most 1.6x), freeze the rest. Longer: let it run, the voice ends early.
-    const factor = Math.min(1.6, Math.max(1, voice / len)), shown = len * factor, total = Math.max(shown, voice);
+    // `speed` (e.g. 2) plays long footage faster (typing, clicking through), but never shorter than the voice.
+    const factor = Math.min(1.6, Math.max(voice / len, 1 / (scene.speed ?? 1), scene.speed ? 0 : 1)), shown = len * factor, total = Math.max(shown, voice);
     const sceneClicks = clicksAll.filter((c) => c.scene === scene.id && c.t >= start - 0.3 && c.t <= start + len).map((c) => ({ t: (c.t - start) * factor, x: c.x, y: c.y })).filter((c) => c.t >= 0.2);
     const tagPng = join(tmp, `${scene.id}-tag.png`); await tag(scene, tagPng);
     const still_ = (png) => ['-loop', '1', '-framerate', String(FPS), '-t', total.toFixed(2), '-i', png];

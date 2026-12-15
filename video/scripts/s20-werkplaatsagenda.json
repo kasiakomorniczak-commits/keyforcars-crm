@@ -1,0 +1,185 @@
+{
+ "slug": "s20-werkplaatsagenda",
+ "title": {
+  "nl": "Werkplaatsagenda: afspraken plannen",
+  "en": "Workshop calendar: planning appointments"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24.",
+   "tail": {"nl": "Vandaag gaat het over de werkplaatsagenda.", "en": "Today is about the workshop calendar."},
+   "en": "Welcome to Key24."
+  },
+  {
+   "id": "month",
+   "url": "/admin/agenda",
+   "trim": 5.0,
+   "steps": [
+    { "wait": 7500 }
+   ],
+   "nl": "In de werkplaatsagenda staan alle afspraken voor de werkplaats. In de maand zie je per dag welke diensten gepland zijn en hoe laat.",
+   "en": "The workshop calendar holds all appointments for the workshop. In the month you see per day which services are planned and at what time.",
+   "chapter": "Overzicht",
+   "chapterNo": 1
+  },
+  {
+   "id": "week",
+   "steps": [
+    { "click": "[data-testid=view-select]" },
+    { "wait": 700 },
+    { "click": "[role=option]:has-text(\"Week\")" },
+    { "wait": 4000 }
+   ],
+   "nl": "Kies Week om de dagen naast elkaar te zien. Hoe groter het blok, hoe langer de afspraak. In de grijze vakken is de werkplaats dicht.",
+   "en": "Choose Week to see the days side by side. The bigger the block, the longer the appointment. In the grey areas the workshop is closed.",
+   "chapter": "Week en dag",
+   "chapterNo": 2
+  },
+  {
+   "id": "day",
+   "speed": 1.5,
+   "steps": [
+    { "click": "[data-testid=view-select]" },
+    { "wait": 700 },
+    { "click": "[role=option]:has-text(\"Dag\")" },
+    { "wait": 1200 },
+    { "click": "button[aria-label=Volgende]" },
+    { "wait": 900 },
+    { "click": "button[aria-label=Volgende]" },
+    { "wait": 2000 }
+   ],
+   "nl": "Met de pijlen blader je door de dagen. Met Vandaag ben je meteen weer terug bij vandaag.",
+   "en": "Use the arrows to move through the days. Today takes you straight back to today."
+  },
+  {
+   "id": "new",
+   "steps": [
+    { "click": "button:has-text(\"Nieuwe afspraak\")" },
+    { "wait": 1500 },
+    { "select": ["#ws-service", {"label": "Alle sleutels kwijt · 90 min"}] },
+    { "wait": 2000 },
+    { "click": "[data-testid=free-times] button:has-text(\"12:00\")" },
+    { "wait": 2000 }
+   ],
+   "nl": "Klik op Nieuwe afspraak en kies de dienst. De agenda weet hoe lang elke dienst duurt en laat alleen tijden zien waarop de afspraak echt past.",
+   "en": "Click New appointment and choose the service. The calendar knows how long each service takes and only shows times where the appointment really fits.",
+   "chapter": "Nieuwe afspraak",
+   "chapterNo": 3
+  },
+  {
+   "id": "customer",
+   "speed": 2,
+   "steps": [
+    { "fill": ["#ws-name", "Jan Bakker"] },
+    { "fill": ["#ws-phone", "06 1234 5678"] },
+    { "fill": ["#ws-make", "Volkswagen"] },
+    { "fill": ["#ws-model", "Golf"] },
+    { "fill": ["#ws-year", "2018"] },
+    { "select": ["#ws-source", {"label": "Telefoon"}] },
+    { "wait": 800 },
+    { "click": "button:has-text(\"Afspraak maken\")" },
+    { "wait": 2500 }
+   ],
+   "nl": "Vul de naam in, een telefoonnummer of e-mail, en de auto. Bij Bron zet je hoe de klant geboekt heeft. Klik dan op Afspraak maken.",
+   "en": "Fill in the name, a phone number or email, and the car. Under Source you set how the customer booked. Then click Book appointment."
+  },
+  {
+   "id": "detail",
+   "steps": [
+    { "click": "[role=button]:has-text(\"Alle sleutels kwijt\")" },
+    { "wait": 2500 },
+    { "click": "[data-testid=appointment-detail] button:has-text(\"Bevestigd\")" },
+    { "wait": 3000 }
+   ],
+   "nl": "Klik op een afspraak voor alle gegevens. Met de knoppen onderaan zet je de status op bevestigd, afgerond of niet verschenen.",
+   "en": "Click an appointment for all details. With the buttons at the bottom you set the status to confirmed, completed or no-show.",
+   "chapter": "Afspraak beheren",
+   "chapterNo": 4
+  },
+  {
+   "id": "move",
+   "steps": [
+    { "click": "[data-testid=appointment-detail] button:has-text(\"Verplaatsen\")" },
+    { "wait": 2000 },
+    { "click": "[data-testid=free-times] button:has-text(\"15:00\")" },
+    { "wait": 1200 },
+    { "click": "[data-testid=move-form] button[type=submit]" },
+    { "wait": 3000 }
+   ],
+   "nl": "Wil de klant later komen? Klik op Verplaatsen en kies een vrije tijd. Je kunt een afspraak ook naar een ander tijdstip slepen.",
+   "en": "Does the customer want to come later? Click Move and choose a free time. You can also drag an appointment to another time.",
+   "chapter": "Verplaatsen",
+   "chapterNo": 5
+  },
+  {
+   "id": "settings",
+   "steps": [
+    { "click": "button[aria-label=Instellingen]" },
+    { "wait": 7000 }
+   ],
+   "nl": "Onder het tandwiel stel je de openingstijden in, hoe lang elke dienst duurt en wanneer de werkplaats dicht is, bijvoorbeeld met de feestdagen. Dat geldt meteen ook voor de assistent die afspraken voor je inplant.",
+   "en": "Under the gear you set the opening hours, how long each service takes and when the workshop is closed, for example on public holidays. This also applies straight away to the assistant that books appointments for you.",
+   "chapter": "Instellingen",
+   "chapterNo": 6
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Zet een telefonische afspraak meteen in de agenda. Zet een afspraak na afloop op afgerond. En plan sluitingen op tijd in, dan boekt niemand op een dichte dag.",
+   "en": "Three tips. Put a phone booking in the calendar straight away. Set an appointment to completed afterwards. And plan closures in time, so nobody books on a closed day.",
+   "chapter": "Drie tips",
+   "chapterNo": 7,
+   "heading": "Drie tips voor de agenda.",
+   "items": [
+    "Telefonische afspraak meteen invoeren.",
+    "Na afloop op afgerond zetten.",
+    "Sluitingen op tijd inplannen."
+   ],
+   "headingEn": "Three tips for the calendar.",
+   "itemsEn": [
+    "Enter phone bookings straight away.",
+    "Set to completed afterwards.",
+    "Plan closures in time."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat. Kies een dag, maak de afspraak in een vrije tijd en houd de status bij.",
+   "en": "In short. Choose a day, book the appointment in a free time and keep the status up to date.",
+   "heading": "Samengevat",
+   "items": [
+    "Dag kiezen.",
+    "Afspraak in een vrije tijd.",
+    "Status bijhouden."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Choose a day.",
+    "Book in a free time.",
+    "Keep the status up to date."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Tot de volgende video:",
+   "en": "See you in the next video:"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "voice": true,
+   "voiceAt": 0,
+   "nl": "Volgende video: leads.",
+   "en": "Next video: leads.",
+   "seconds": 3.8
+  }
+ ]
+}

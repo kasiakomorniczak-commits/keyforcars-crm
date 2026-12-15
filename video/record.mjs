@@ -22,7 +22,7 @@ const scratch = mkdtempSync(join(tmpdir(), 'rec-'));
 
 const withDemo = (url) => live ? url : url + (url.includes('?') ? '&' : '?') + 'demo=1';
 // channel 'chrome': Playwright's bundled Chromium does not support macOS 12; the installed Google Chrome does.
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ channel: 'chrome', args: ['--lang=nl-NL'] }); // Dutch date and time inputs (dd-mm-jjjj, 24h)
 
 let session;
 // Warm-up: the Next.js dev server compiles each route on first visit and then reloads open pages, which wipes a half-filled form mid-take.
