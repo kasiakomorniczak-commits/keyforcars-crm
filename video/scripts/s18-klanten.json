@@ -67,7 +67,16 @@
       "#c-new-invoice_email",
       "facturen@garagedevries.nl"
      ]
-    },
+    }
+   ],
+   "nl": "Kies Nieuwe klant. Vul de bedrijfsnaam, het KvK- en btw-nummer en het e-mailadres voor facturen in.",
+   "en": "Choose New customer. Fill in the company name, the chamber of commerce and VAT number and the invoice e-mail.",
+   "chapter": "Nieuwe klant",
+   "chapterNo": 2
+  },
+  {
+   "id": "address",
+   "steps": [
     {
      "fill": [
       "#c-new-street",
@@ -93,10 +102,10 @@
      "wait": 3500
     }
    ],
-   "nl": "Kies Nieuwe klant. Vul de bedrijfsnaam, het KvK- en btw-nummer, het factuuradres en het e-mailadres voor facturen in. Kies dan Klant aanmaken.",
-   "en": "Choose New customer. Fill in the company name, the chamber of commerce and VAT number, the invoice address and the invoice e-mail. Then choose Create customer.",
-   "chapter": "Nieuwe klant",
-   "chapterNo": 2
+   "nl": "Vul daarna het adres in. De betalingstermijn staat standaard op dertig dagen. Kies dan Klant aanmaken. De klantkaart opent meteen.",
+   "en": "Then fill in the address. The payment term is thirty days by default. Then choose Create customer. The customer card opens straight away.",
+   "chapter": "Adres",
+   "chapterNo": 3
   },
   {
    "id": "card",
@@ -108,7 +117,7 @@
    "nl": "Op de klantkaart zie je het open saldo, wat vervallen is en per factuur wanneer die vervalt.",
    "en": "On the customer card you see the open balance, what is overdue and when each invoice is due.",
    "chapter": "Klantkaart",
-   "chapterNo": 3,
+   "chapterNo": 4,
    "url": "/admin/klanten/f75f42d8-b027-4f4f-9698-3210d70a3363",
    "trim": 1.5
   },
@@ -122,7 +131,7 @@
    "nl": "Bovenaan boek je een betaling, maak je een nieuwe factuur of stuur je een herinnering.",
    "en": "At the top you book a payment, create a new invoice or send a reminder.",
    "chapter": "Acties",
-   "chapterNo": 4
+   "chapterNo": 5
   },
   {
    "id": "statement",
@@ -137,7 +146,7 @@
    "nl": "Kies Rekeningoverzicht voor een overzicht van alle facturen en betalingen. Dit kun je als pdf opslaan en naar de klant sturen.",
    "en": "Choose Statement for an overview of all invoices and payments. You can save it as a PDF and send it to the customer.",
    "chapter": "Rekeningoverzicht",
-   "chapterNo": 5
+   "chapterNo": 6
   },
   {
    "id": "tips",
@@ -145,7 +154,7 @@
    "nl": "Drie tips. Vul het btw-nummer altijd goed in. Kijk elke week bij Vervallen. En stuur een herinnering zodra een factuur vervalt.",
    "en": "Three tips. Always enter the VAT number correctly. Check Overdue every week. And send a reminder as soon as an invoice is overdue.",
    "chapter": "Drie tips",
-   "chapterNo": 6,
+   "chapterNo": 7,
    "heading": "Drie tips voor klanten.",
    "items": [
     "Vul het btw-nummer altijd goed in.",
