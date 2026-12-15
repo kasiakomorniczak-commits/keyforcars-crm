@@ -213,6 +213,8 @@ def main() -> int:
             jobs = []
             for scene in data["scenes"]:
                 text = scene.get(args.lang)
+                if scene.get("type") == "endcard" and scene.get("say"):   # what Lisa says over the end card, when it differs from its text
+                    text = scene["say"].get(args.lang) or scene["say"].get("nl")
                 if not text or (scene.get("type") == "endcard" and not scene.get("voice")):   # an end card is silent unless it asks for a voice
                     continue
                 if wanted and scene["id"] not in wanted:

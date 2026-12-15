@@ -206,13 +206,15 @@
   {
    "id": "bye",
    "type": "avatar",
-   "nl": "Bedankt voor het kijken. Tot de volgende video!",
-   "en": "Thanks for watching. See you in the next video!"
+   "nl": "Tot de volgende video:",
+   "en": "See you in the next video:"
   },
   {
    "id": "end",
    "type": "endcard",
    "voice": true,
+   "voiceAt": 0.12,
+   "say": {"nl": "klanten.", "en": "customers."},
    "nl": "Volgende video: klanten.",
    "en": "Next video: customers.",
    "seconds": 3.8

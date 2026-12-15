@@ -95,7 +95,7 @@ async function endCard(scene, seconds) {
   const html = `<style>${keyframes}</style><div style="${paper}position:absolute;inset:0;display:grid;place-items:center;text-align:center">
     <div><div class="wm" style="font-size:300px;letter-spacing:-.05em">${letters}</div>
       <div style="width:100%;height:12px;background:${brand.purple};margin:10px 0 40px;transform-origin:left;animation:sweep .7s ease-out .8s both"></div>
-      <div style="font-size:40px;font-weight:500;color:${brand.grey};animation:fade .6s ease-out 1.5s both">${text(scene)}</div></div></div>`;
+      <div style="font-size:40px;font-weight:500;color:${brand.grey};animation:fade .5s ease-out ${scene.voiceAt ?? 1.5}s both">${text(scene)}</div></div></div>`;
   return frames(`end-${scene.id}`, html, seconds);
 }
 
@@ -252,11 +252,11 @@ for (const scene of script.scenes) {
     ff(['-framerate', String(FPS), '-i', card.pattern, '-i', vo,
       '-filter_complex', `[0:v]scale=${W}:${H},fps=${FPS}[v];[1:a]apad[a]`, '-map', '[v]', '-map', '[a]', '-t', total.toFixed(2), ...norm, seg]);
   } else if (scene.type === 'endcard') {
-    // With `voice`, Lisa reads the line (vo-end.mp3) as it fades in at 1.5 s.
-    const said = scene.voice && existsSync(vo) ? dur(vo) : 0;
-    const seconds = Math.max(scene.seconds ?? 3.6, said ? 1.5 + said + 1.0 : 0);
+    // With `voice`, Lisa reads the line (vo-end.mp3, or its `say` text) as it fades in, at `voiceAt` seconds (default 1.5).
+    const said = scene.voice && existsSync(vo) ? dur(vo) : 0, at = scene.voiceAt ?? 1.5, ms = Math.round(at * 1000);
+    const seconds = Math.max(scene.seconds ?? 3.6, said ? at + said + 1.6 : 0);
     const card = await endCard(scene, seconds);
-    const audio = said ? ['-i', vo, '-filter_complex', '[1:a]adelay=1500|1500,apad[a]', '-map', '0:v', '-map', '[a]'] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
+    const audio = said ? ['-i', vo, '-filter_complex', `[1:a]adelay=${ms}|${ms},apad[a]`, '-map', '0:v', '-map', '[a]'] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
     ff(['-framerate', String(FPS), '-i', card.pattern, ...audio, '-t', seconds.toFixed(2), '-pix_fmt', 'yuv420p', ...norm, seg]);
   } else {
     const i = marks.findIndex((m) => m.id === scene.id);
