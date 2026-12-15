@@ -197,8 +197,7 @@
    "id": "end",
    "type": "endcard",
    "voice": true,
-   "voiceAt": 0.12,
-   "say": {"nl": "bestellingen.", "en": "orders."},
+   "voiceAt": 0,
    "nl": "Volgende video: bestellingen.",
    "en": "Next video: orders.",
    "seconds": 3.8
