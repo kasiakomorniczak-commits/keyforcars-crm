@@ -1,0 +1,219 @@
+{
+ "slug": "s17-verzending",
+ "title": {
+  "nl": "Verzending: een zending maken",
+  "en": "Shipping: create a shipment"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24. Vandaag maak je een zending.",
+   "en": "Welcome to Key24. Today you create a shipment."
+  },
+  {
+   "id": "open",
+   "steps": [
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Kies in het menu Verzending en dan Zending maken. Links vul je het pakket en de adressen in, rechts zie je het label.",
+   "en": "In the menu choose Shipping, then Create shipment. On the left you fill in the parcel and the addresses, on the right you see the label.",
+   "chapter": "Zending maken",
+   "chapterNo": 1,
+   "url": "/admin/verzending/nieuw",
+   "trim": 2.0
+  },
+  {
+   "id": "parcel",
+   "steps": [
+    {
+     "select": [
+      "label:has-text(\"Vervoerder\") select",
+      "postnl"
+     ]
+    },
+    {
+     "wait": 600
+    },
+    {
+     "select": [
+      "label:has-text(\"Verzendservice\") select",
+      "mailbox"
+     ]
+    },
+    {
+     "wait": 600
+    },
+    {
+     "fill": [
+      "input[name=weight]",
+      "0.4"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=reference]",
+      "Bestelling 1024"
+     ]
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "nl": "Kies de vervoerder en de verzendservice. Vul het echte gewicht in. Een brievenbuspakje mag maximaal twee kilo wegen.",
+   "en": "Choose the carrier and the shipping service. Enter the real weight. A letterbox parcel may weigh at most two kilos.",
+   "chapter": "Pakket",
+   "chapterNo": 2
+  },
+  {
+   "id": "sender",
+   "steps": [
+    {
+     "fill": [
+      "input[name=sender-name]",
+      "Key24"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=sender-street]",
+      "Industrieweg 12"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=sender-postcode]",
+      "3542 AD"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=sender-city]",
+      "Utrecht"
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ],
+   "nl": "Bij Afzender vul je je bedrijfsnaam, straat, postcode en plaats in.",
+   "en": "Under Sender fill in your company name, street, postcode and city.",
+   "chapter": "Afzender",
+   "chapterNo": 3
+  },
+  {
+   "id": "recipient",
+   "steps": [
+    {
+     "fill": [
+      "input[name=recipient-name]",
+      "Garage De Vries"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=recipient-street]",
+      "Kerkstraat 8"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=recipient-postcode]",
+      "2011 HB"
+     ]
+    },
+    {
+     "fill": [
+      "input[name=recipient-city]",
+      "Haarlem"
+     ]
+    },
+    {
+     "wait": 600
+    }
+   ],
+   "nl": "Bij Ontvanger vul je de naam en het adres van de klant in. Alle velden zijn verplicht.",
+   "en": "Under Recipient fill in the customer's name and address. All fields are required.",
+   "chapter": "Ontvanger",
+   "chapterNo": 4
+  },
+  {
+   "id": "label",
+   "steps": [
+    {
+     "click": "button:has-text(\"Testlabel tonen\")"
+    },
+    {
+     "wait": 1200
+    },
+    {
+     "scrollTop": true
+    },
+    {
+     "wait": 3500
+    }
+   ],
+   "nl": "Kies Testlabel tonen. Rechts zie je het label met vervoerder, adressen en gewicht. Controleer alles voordat je het pakket verstuurt.",
+   "en": "Choose Preview test label. On the right you see the label with carrier, addresses and weight. Check everything before you ship the parcel.",
+   "chapter": "Label",
+   "chapterNo": 5
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Weeg het pakket altijd echt. Controleer het adres op het label. En een officieel label maak je pas als de vervoerder gekoppeld is.",
+   "en": "Three tips. Always weigh the parcel. Check the address on the label. And an official label only works once the carrier is connected.",
+   "chapter": "Drie tips",
+   "chapterNo": 6,
+   "heading": "Drie tips voor verzending.",
+   "items": [
+    "Weeg het pakket altijd echt.",
+    "Controleer het adres op het label.",
+    "Officieel label: eerst de vervoerder koppelen."
+   ],
+   "headingEn": "Three tips for shipping.",
+   "itemsEn": [
+    "Always weigh the parcel.",
+    "Check the address on the label.",
+    "Official label: connect the carrier first."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat: kies vervoerder en service, vul gewicht en adressen in en bekijk het label.",
+   "en": "In short: choose carrier and service, fill in weight and addresses, and check the label.",
+   "heading": "Samengevat",
+   "items": [
+    "Vervoerder en service kiezen.",
+    "Gewicht en adressen invullen.",
+    "Label bekijken en controleren."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Choose carrier and service.",
+    "Fill in weight and addresses.",
+    "View and check the label."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Bedankt voor het kijken. Tot de volgende video!",
+   "en": "Thanks for watching. See you in the next video!"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "nl": "Volgende video: klanten.",
+   "en": "Next video: customers.",
+   "seconds": 3.8
+  }
+ ]
+}
