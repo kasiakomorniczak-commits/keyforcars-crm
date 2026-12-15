@@ -1,0 +1,171 @@
+{
+ "slug": "s21-leads",
+ "title": {
+  "nl": "Leads: aanvragen opvolgen",
+  "en": "Leads: following up requests"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "swaps": [["Ara", "Zoeken"], ["hero_wizard", "Website wizard"], ["hero_form", "Websiteformulier"], ["kenteken_form", "Kentekenformulier"], ["city_form", "Stadspagina"], ["contact_form", "Contactformulier"], ["webshop_service", "Webshop"], ["phone", "Telefoon"], ["whatsapp", "WhatsApp"], ["agent", "Belagent"], ["other", "Overig"]],
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24.",
+   "tail": {"nl": "Vandaag gaat het over leads, de aanvragen van klanten.", "en": "Today is about leads, the requests from customers."},
+   "en": "Welcome to Key24."
+  },
+  {
+   "id": "dashboard",
+   "url": "/admin/leads",
+   "trim": 5.0,
+   "steps": [
+    { "wait": 9000 }
+   ],
+   "nl": "Onder Leads komen alle aanvragen binnen, van de website, de telefoon, WhatsApp en de belagent. Bovenaan zie je hoeveel leads er binnenkwamen, hoeveel offertes er zijn gemaakt en wat er verkocht is.",
+   "en": "Under Leads all requests come in, from the website, the phone, WhatsApp and the call agent. At the top you see how many leads came in, how many quotes were made and what was sold.",
+   "chapter": "Overzicht",
+   "chapterNo": 1
+  },
+  {
+   "id": "actions",
+   "steps": [
+    { "scroll": "text=Verkoop per regio" },
+    { "wait": 6000 }
+   ],
+   "nl": "Daaronder zie je uit welke bron de leads komen en welke diensten het meest verkopen. Bij Actiepunten staat wat vandaag aandacht nodig heeft.",
+   "en": "Below that you see where the leads come from and which services sell best. Action points shows what needs attention today."
+  },
+  {
+   "id": "list",
+   "steps": [
+    { "scrollTop": true },
+    { "click": "a:has-text(\"Alle leads\")" },
+    { "wait": 4500 }
+   ],
+   "nl": "Onder Alle leads staan alle aanvragen, de nieuwste bovenaan. Een gekleurd label laat zien hoe lang een nieuwe lead al wacht. Bel die als eerste.",
+   "en": "Under All leads are all requests, newest first. A coloured label shows how long a new lead has been waiting. Call those first.",
+   "chapter": "Alle leads",
+   "chapterNo": 2
+  },
+  {
+   "id": "filter",
+   "steps": [
+    { "click": "a[href*=\"status=new\"]" },
+    { "wait": 2500 },
+    { "fill": ["input[name=q]", "Sanne"] },
+    { "press": "Enter" },
+    { "wait": 3000 }
+   ],
+   "nl": "Met de knoppen filter je op status. Zoek op naam, kenteken, auto of telefoonnummer.",
+   "en": "Use the buttons to filter by status. Search by name, plate, car or phone number.",
+   "chapter": "Filteren en zoeken",
+   "chapterNo": 3
+  },
+  {
+   "id": "triage",
+   "steps": [
+    { "wait": 1500 },
+    { "click": "button[aria-label=Gebeld]" },
+    { "wait": 3000 }
+   ],
+   "nl": "Met de knoppen rechts zet je de status. Het vinkje is gekwalificeerd, de telefoon is gebeld, het kruis is afgewezen. Onder de drie puntjes zet je een dubbele aanvraag.",
+   "en": "With the buttons on the right you set the status. The tick is qualified, the phone is called, the cross is rejected. Under the three dots you mark a duplicate request.",
+   "chapter": "Status zetten",
+   "chapterNo": 4
+  },
+  {
+   "id": "drawer",
+   "steps": [
+    { "click": "text=Volkswagen Golf" },
+    { "wait": 4000 }
+   ],
+   "nl": "Klik op een lead voor de klant en de auto. Vanaf hier bel je de klant of stuur je meteen een WhatsApp.",
+   "en": "Click a lead for the customer and the car. From here you call the customer or send a WhatsApp straight away.",
+   "chapter": "De lead",
+   "chapterNo": 5
+  },
+  {
+   "id": "note",
+   "steps": [
+    { "click": "div:text-is(\"Notities\")" },
+    { "wait": 1200 },
+    { "fill": ["textarea", "Gebeld, komt donderdag langs voor een extra sleutel."] },
+    { "click": "button:has-text(\"Notitie opslaan\")" },
+    { "wait": 3000 }
+   ],
+   "nl": "Onder Notities zet je wat er is afgesproken. Zo weet een collega precies waar het gesprek gebleven is.",
+   "en": "Under Notes you write down what was agreed. That way a colleague knows exactly where the conversation stands."
+  },
+  {
+   "id": "followup",
+   "url": "/admin/leads/opvolging",
+   "steps": [
+    { "wait": 3000 },
+    { "click": "button:has-text(\"Opvolgtaak maken\")" },
+    { "wait": 3500 },
+    { "click": "button:has-text(\"Taak afronden\")" },
+    { "wait": 3000 }
+   ],
+   "nl": "Onder Leadopvolging staan nieuwe aanvragen waar nog niemand contact mee had. Maak er een opvolgtaak van, dan raakt geen aanvraag vergeten. Is het gelukt, klik dan op Taak afronden.",
+   "en": "Lead follow-up lists new requests nobody has contacted yet. Turn one into a follow-up task, so no request is forgotten. Once done, click Complete task.",
+   "chapter": "Leadopvolging",
+   "chapterNo": 6
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Bel een nieuwe lead binnen het uur. Zet na elk gesprek meteen de status. En schrijf afspraken altijd in de notities.",
+   "en": "Three tips. Call a new lead within the hour. Set the status straight after every call. And always write agreements in the notes.",
+   "chapter": "Drie tips",
+   "chapterNo": 7,
+   "heading": "Drie tips voor leads.",
+   "items": [
+    "Bel een nieuwe lead binnen het uur.",
+    "Zet na elk gesprek de status.",
+    "Afspraken in de notities."
+   ],
+   "headingEn": "Three tips for leads.",
+   "itemsEn": [
+    "Call a new lead within the hour.",
+    "Set the status after every call.",
+    "Agreements in the notes."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat. Bel nieuwe leads snel, zet de status, en houd afspraken bij in de notities.",
+   "en": "In short. Call new leads quickly, set the status, and keep agreements in the notes.",
+   "heading": "Samengevat",
+   "items": [
+    "Nieuwe leads snel bellen.",
+    "Status zetten.",
+    "Afspraken in de notities."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Call new leads quickly.",
+    "Set the status.",
+    "Agreements in the notes."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Tot de volgende video:",
+   "en": "See you in the next video:"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "voice": true,
+   "voiceAt": 0,
+   "nl": "Volgende video: agentcentrum.",
+   "en": "Next video: agent centre.",
+   "seconds": 3.8
+  }
+ ]
+}

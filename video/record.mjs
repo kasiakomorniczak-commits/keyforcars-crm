@@ -14,7 +14,7 @@ if (!slug) throw new Error('usage: node video/record.mjs <slug> [--live]');
 const live = flags.includes('--live');
 const base = process.env.VIDEO_BASE ?? 'http://127.0.0.1:3017';
 const script = JSON.parse(readFileSync(`video/scripts/${slug}.json`, 'utf8'));
-const brand = { purple: '#541554', purpleHover: '#421043', lilac: '#ead7eb', ...script.brand, css: script.css ?? '' }; // `css`: extra rules for this film, e.g. hide a setup panel
+const brand = { purple: '#541554', purpleHover: '#421043', lilac: '#ead7eb', ...script.brand, css: script.css ?? '', swaps: script.swaps ?? [] }; // `swaps`: [from, to] pairs for this film, whole text only (e.g. an untranslated button) // `css`: extra rules for this film, e.g. hide a setup panel
 const out = `video/out/${slug}`;
 mkdirSync(out, { recursive: true });
 // Record outside the project: the Next.js dev server watches the project folder and reloads the page when files change in it, which wipes the form mid-take.
@@ -119,8 +119,10 @@ await page.addInitScript((b) => {
   const seen = (() => { try { return sessionStorage.getItem('__seen') === '1'; } finally { try { sessionStorage.setItem('__seen', '1'); } catch {} } })();
   setTimeout(() => setInterval(() => {
     const walker = document.createTreeWalker(document.body ?? document, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode())
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       for (const [from, to] of swaps) if (node.nodeValue.includes(from)) node.nodeValue = node.nodeValue.replace(from, to);
+      for (const [from, to] of b.swaps) if (node.nodeValue.trim() === from) node.nodeValue = node.nodeValue.replace(from, to);
+    }
   }, 150), seen ? 2000 : 4000);
 }, brand);
 
@@ -214,6 +216,8 @@ for (const scene of script.scenes) {
         await page.goto(url); await page.waitForLoadState('networkidle').catch(() => {}); await page.mouse.move(cursor.x, cursor.y);
       } else if (step.back) {
         await page.goBack(); await page.waitForLoadState('networkidle').catch(() => {}); await page.mouse.move(cursor.x, cursor.y);
+      } else if (step.scroll) { // bring a section into view, smoothly
+        await page.locator(step.scroll).first().evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' })); await page.waitForTimeout(1200);
       } else if (step.scrollTop) { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await page.waitForTimeout(900);
       } else if (step.wait) await page.waitForTimeout(step.wait);
       if (step.click?.includes('Beweging opslaan')) {
