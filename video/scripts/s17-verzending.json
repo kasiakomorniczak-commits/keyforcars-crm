@@ -212,6 +212,7 @@
   {
    "id": "end",
    "type": "endcard",
+   "voice": true,
    "nl": "Volgende video: klanten.",
    "en": "Next video: customers.",
    "seconds": 3.8

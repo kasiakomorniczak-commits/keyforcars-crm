@@ -252,9 +252,12 @@ for (const scene of script.scenes) {
     ff(['-framerate', String(FPS), '-i', card.pattern, '-i', vo,
       '-filter_complex', `[0:v]scale=${W}:${H},fps=${FPS}[v];[1:a]apad[a]`, '-map', '[v]', '-map', '[a]', '-t', total.toFixed(2), ...norm, seg]);
   } else if (scene.type === 'endcard') {
-    const seconds = scene.seconds ?? 3.6;
+    // With `voice`, Lisa reads the line (vo-end.mp3) as it fades in at 1.5 s.
+    const said = scene.voice && existsSync(vo) ? dur(vo) : 0;
+    const seconds = Math.max(scene.seconds ?? 3.6, said ? 1.5 + said + 1.0 : 0);
     const card = await endCard(scene, seconds);
-    ff(['-framerate', String(FPS), '-i', card.pattern, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', seconds.toFixed(2), '-pix_fmt', 'yuv420p', ...norm, seg]);
+    const audio = said ? ['-i', vo, '-filter_complex', '[1:a]adelay=1500|1500,apad[a]', '-map', '0:v', '-map', '[a]'] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
+    ff(['-framerate', String(FPS), '-i', card.pattern, ...audio, '-t', seconds.toFixed(2), '-pix_fmt', 'yuv420p', ...norm, seg]);
   } else {
     const i = marks.findIndex((m) => m.id === scene.id);
     if (i < 0) throw new Error(`no mark for scene ${scene.id}`);
