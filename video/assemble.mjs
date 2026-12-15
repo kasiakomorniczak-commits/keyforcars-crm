@@ -216,11 +216,24 @@ function zoomFilter(clicks, amount = 0.5) {
 
 // ---------- scenes ----------
 const parts = [], subs = []; let clock = 0;
+// An avatar scene with `cutAt` leaves the picture at that second; the rest of what she says is heard over the start of the next scene.
+let carry = null;
 for (const scene of script.scenes) {
-  const vo = `${media}/vo-${scene.id}.mp3`, seg = join(tmp, `${scene.id}.mp4`);
+  let vo = `${media}/vo-${scene.id}.mp3`; const seg = join(tmp, `${scene.id}.mp4`);
+  if (carry && scene.type !== 'avatar') {
+    const joined = join(tmp, `vo-${scene.id}-carried.wav`);
+    ff(['-i', carry, '-i', vo, '-filter_complex', '[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=0.25[c];[1:a]aresample=48000,aformat=channel_layouts=stereo[v];[c][v]concat=n=2:v=0:a=1[a]', '-map', '[a]', joined]);
+    vo = joined; carry = null;
+  }
   if (scene.type === 'avatar') {
     const base = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,fps=${FPS}`;
-    const clip = `${media}/avatar-${scene.id}.mp4`;
+    let clip = `${media}/avatar-${scene.id}.mp4`;
+    if (scene.cutAt) {
+      const head = join(tmp, `avatar-${scene.id}-head.mp4`); carry = join(tmp, `avatar-${scene.id}-tail.wav`);
+      ff(['-i', clip, '-t', String(scene.cutAt), '-af', `afade=t=out:st=${scene.cutAt - 0.03}:d=0.03`, '-c:v', 'libx264', '-crf', '16', '-c:a', 'aac', head]);
+      ff(['-ss', String(scene.cutAt), '-i', clip, '-vn', '-af', 'afade=t=in:d=0.03', carry]);
+      clip = head;
+    }
     if (scene.id === 'intro') {
       const overlay = await introOverlay(2.8);
       ff(['-i', clip, '-framerate', String(FPS), '-itsoffset', '0.3', '-i', overlay.pattern,
