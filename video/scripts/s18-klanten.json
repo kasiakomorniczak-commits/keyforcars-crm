@@ -1,0 +1,194 @@
+{
+ "slug": "s18-klanten",
+ "title": {
+  "nl": "Klanten: accounts en saldo",
+  "en": "Customers: accounts and balance"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24. Vandaag gaat het over je klanten.",
+   "en": "Welcome to Key24. Today is about your customers."
+  },
+  {
+   "id": "list",
+   "steps": [
+    {
+     "wait": 1500
+    },
+    {
+     "click": "input[placeholder^=\"Zoek klant\"]"
+    },
+    {
+     "wait": 1200
+    }
+   ],
+   "nl": "Onder Klanten staan je zakelijke klanten met een rekening. Per klant zie je wat open staat en wat vervallen is.",
+   "en": "Under Customers are your business customers with an account. For each customer you see what is open and what is overdue.",
+   "chapter": "Overzicht",
+   "chapterNo": 1,
+   "url": "/admin/klanten",
+   "trim": 2.0
+  },
+  {
+   "id": "new",
+   "steps": [
+    {
+     "click": "button:has-text(\"Nieuwe klant\")"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "fill": [
+      "#c-new-company",
+      "Garage De Vries"
+     ]
+    },
+    {
+     "fill": [
+      "#c-new-kvk",
+      "12345678"
+     ]
+    },
+    {
+     "fill": [
+      "#c-new-vat_number",
+      "NL123456789B01"
+     ]
+    },
+    {
+     "fill": [
+      "#c-new-invoice_email",
+      "facturen@garagedevries.nl"
+     ]
+    },
+    {
+     "fill": [
+      "#c-new-street",
+      "Kerkstraat 8"
+     ]
+    },
+    {
+     "fill": [
+      "#c-new-postcode",
+      "2011 HB"
+     ]
+    },
+    {
+     "fill": [
+      "#c-new-city",
+      "Haarlem"
+     ]
+    },
+    {
+     "click": "[role=dialog] button:has-text(\"Klant aanmaken\")"
+    },
+    {
+     "wait": 3500
+    }
+   ],
+   "nl": "Kies Nieuwe klant. Vul de bedrijfsnaam, het KvK- en btw-nummer, het factuuradres en het e-mailadres voor facturen in. Kies dan Klant aanmaken.",
+   "en": "Choose New customer. Fill in the company name, the chamber of commerce and VAT number, the invoice address and the invoice e-mail. Then choose Create customer.",
+   "chapter": "Nieuwe klant",
+   "chapterNo": 2
+  },
+  {
+   "id": "card",
+   "steps": [
+    {
+     "wait": 2500
+    }
+   ],
+   "nl": "Op de klantkaart zie je het open saldo, wat vervallen is en per factuur wanneer die vervalt.",
+   "en": "On the customer card you see the open balance, what is overdue and when each invoice is due.",
+   "chapter": "Klantkaart",
+   "chapterNo": 3,
+   "url": "/admin/klanten/f75f42d8-b027-4f4f-9698-3210d70a3363",
+   "trim": 1.5
+  },
+  {
+   "id": "buttons",
+   "steps": [
+    {
+     "wait": 3500
+    }
+   ],
+   "nl": "Bovenaan boek je een betaling, maak je een nieuwe factuur of stuur je een herinnering.",
+   "en": "At the top you book a payment, create a new invoice or send a reminder.",
+   "chapter": "Acties",
+   "chapterNo": 4
+  },
+  {
+   "id": "statement",
+   "steps": [
+    {
+     "followPopup": "a:has-text(\"Rekeningoverzicht\")"
+    },
+    {
+     "wait": 3500
+    }
+   ],
+   "nl": "Kies Rekeningoverzicht voor een overzicht van alle facturen en betalingen. Dit kun je als pdf opslaan en naar de klant sturen.",
+   "en": "Choose Statement for an overview of all invoices and payments. You can save it as a PDF and send it to the customer.",
+   "chapter": "Rekeningoverzicht",
+   "chapterNo": 5
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Vul het btw-nummer altijd goed in. Kijk elke week bij Vervallen. En stuur een herinnering zodra een factuur vervalt.",
+   "en": "Three tips. Always enter the VAT number correctly. Check Overdue every week. And send a reminder as soon as an invoice is overdue.",
+   "chapter": "Drie tips",
+   "chapterNo": 6,
+   "heading": "Drie tips voor klanten.",
+   "items": [
+    "Vul het btw-nummer altijd goed in.",
+    "Kijk elke week bij Vervallen.",
+    "Stuur een herinnering zodra een factuur vervalt."
+   ],
+   "headingEn": "Three tips for customers.",
+   "itemsEn": [
+    "Always enter the VAT number correctly.",
+    "Check Overdue every week.",
+    "Send a reminder once an invoice is overdue."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat: maak de klant aan, volg het saldo op de klantkaart en stuur het rekeningoverzicht.",
+   "en": "In short: create the customer, follow the balance on the customer card and send the statement.",
+   "heading": "Samengevat",
+   "items": [
+    "Klant aanmaken met KvK en btw.",
+    "Saldo volgen op de klantkaart.",
+    "Rekeningoverzicht sturen."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Create the customer with company and VAT number.",
+    "Follow the balance on the customer card.",
+    "Send the statement."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Bedankt voor het kijken. Tot de volgende video!",
+   "en": "Thanks for watching. See you in the next video!"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "nl": "Volgende video: bestellingen.",
+   "en": "Next video: orders.",
+   "seconds": 3.8
+  }
+ ]
+}
