@@ -12,9 +12,9 @@
   {
    "id": "intro",
    "type": "avatar",
-   "cutAt": 2.78,
-   "nl": "Welkom bij Key24. Vandaag gaat het over je klanten.",
-   "en": "Welcome to Key24. Today is about your customers."
+   "nl": "Welkom bij Key24.",
+   "tail": {"nl": "Vandaag gaat het over je klanten.", "en": "Today is about your customers."},
+   "en": "Welcome to Key24."
   },
   {
    "id": "list",

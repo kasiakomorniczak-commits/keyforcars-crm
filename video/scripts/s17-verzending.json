@@ -12,8 +12,9 @@
   {
    "id": "intro",
    "type": "avatar",
-   "nl": "Welkom bij Key24. Vandaag maak je een zending.",
-   "en": "Welcome to Key24. Today you create a shipment."
+   "nl": "Welkom bij Key24.",
+   "tail": {"nl": "Vandaag maak je een zending.", "en": "Today you create a shipment."},
+   "en": "Welcome to Key24."
   },
   {
    "id": "open",

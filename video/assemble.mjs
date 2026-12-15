@@ -217,7 +217,8 @@ function zoomFilter(clicks, amount = 0.5) {
 // ---------- scenes ----------
 const parts = [], subs = []; let clock = 0;
 // An avatar scene with `cutAt` leaves the picture at that second; the rest of what she says is heard over the start of the next scene.
-let carry = null;
+// An avatar scene with `tail` ({nl, en}) has that sentence read by the narrator (vo-<id>-tail.wav) over the start of the next scene.
+let carry = null, carryText = '';
 for (const scene of script.scenes) {
   let vo = `${media}/vo-${scene.id}.mp3`; const seg = join(tmp, `${scene.id}.mp4`);
   if (carry && scene.type !== 'avatar') {
@@ -234,10 +235,11 @@ for (const scene of script.scenes) {
       ff(['-ss', String(scene.cutAt), '-i', clip, '-vn', '-af', 'afade=t=in:d=0.03', carry]);
       clip = head;
     }
+    if (scene.tail) { carry = `${media}/vo-${scene.id}-tail.wav`; carryText = text(scene.tail); }
     if (scene.id === 'intro') {
       const overlay = await introOverlay(2.8);
       ff(['-i', clip, '-framerate', String(FPS), '-itsoffset', '0.3', '-i', overlay.pattern,
-        '-filter_complex', `[0:v]${base}[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0:eof_action=repeat[v]`, '-map', '[v]', '-map', '0:a', ...norm, seg]);
+        '-filter_complex', `[0:v]${base}[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0:eof_action=repeat:shortest=1[v]`, '-map', '[v]', '-map', '0:a', ...norm, seg]);
     } else ff(['-i', clip, '-vf', base, ...norm, seg]);
   } else if (scene.type === 'card') {
     const voice = dur(vo), total = voice + 0.7;
@@ -275,7 +277,11 @@ for (const scene of script.scenes) {
       '-map', '[v]', '-map', '[a]', '-t', total.toFixed(2), ...norm, seg]);
   }
   const d = dur(seg);
-  if (!['card', 'endcard'].includes(scene.type)) subs.push({ start: clock, end: clock + d, text: text(scene) }); // a card already shows its text
+  if (!['card', 'endcard'].includes(scene.type)) {
+    const said = scene.type !== 'avatar' && carryText ? `${carryText} ${text(scene)}` : text(scene);
+    if (scene.type !== 'avatar') carryText = '';
+    subs.push({ start: clock, end: clock + d, text: said }); // a card already shows its text
+  }
   clock += d; parts.push(seg);
 }
 await browser.close();
