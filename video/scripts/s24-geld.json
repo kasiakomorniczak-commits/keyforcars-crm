@@ -1,0 +1,209 @@
+{
+ "slug": "s24-geld",
+ "title": {
+  "nl": "Geld: facturen, uitgaven en bank",
+  "en": "Money: invoices, expenses and bank"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "swaps": [
+  [
+   "kfc-demo",
+   ""
+  ]
+ ],
+ "partialSwaps": [
+  [
+   "Sample Locksmith (Demo)",
+   "Slotenmaker Visser"
+  ],
+  [
+   "Sample Supplier (Demo)",
+   "Sleutelgroothandel BV"
+  ],
+  [
+   "Synthetic bank statement",
+   "Overboeking"
+  ],
+  [
+   " (demo)",
+   ""
+  ],
+  [
+   "demo.keyforcars.invalid",
+   "key24.nl"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24.",
+   "en": "Welcome to Key24.",
+   "tail": {
+    "nl": "Vandaag gaat het over geld, je facturen, uitgaven en de bank.",
+    "en": "Today is about money, your invoices, expenses and the bank."
+   }
+  },
+  {
+   "id": "overview",
+   "url": "/admin/financien",
+   "trim": 5.0,
+   "steps": [
+    {
+     "wait": 9000
+    }
+   ],
+   "nl": "Onder Geld, Financieel overzicht, zie je in één keer wat er binnenkwam, wat je hebt uitgegeven en welke facturen nog openstaan. Daaronder staan de laatste bankbewegingen en de facturen die binnenkort vervallen.",
+   "en": "Under Money, Financial overview, you see at once what came in, what you spent and which invoices are still open. Below are the latest bank transactions and the invoices due soon.",
+   "chapter": "Overzicht",
+   "chapterNo": 1
+  },
+  {
+   "id": "invoices",
+   "steps": [
+    {
+     "click": "a[href=\"/admin/facturen\"]"
+    },
+    {
+     "wait": 4000
+    },
+    {
+     "click": "button:has-text(\"Te laat\")"
+    },
+    {
+     "wait": 3000
+    }
+   ],
+   "nl": "Onder Facturen staan alle facturen aan klanten. Bovenaan zie je wat openstaat, wat te laat is en wat deze maand betaald is. Met de knoppen filter je op status, bijvoorbeeld Te laat.",
+   "en": "Under Invoices are all invoices to customers. At the top you see what is open, what is overdue and what was paid this month. The buttons filter by status, for example Overdue.",
+   "chapter": "Facturen",
+   "chapterNo": 2
+  },
+  {
+   "id": "invoice",
+   "steps": [
+    {
+     "click": "text=I-00018"
+    },
+    {
+     "wait": 6000
+    }
+   ],
+   "nl": "Klik op een factuur om hem te openen. Met de keuzelijst zet je de status, met Bewerken pas je hem aan en met Afdrukken sla je hem op als PDF.",
+   "en": "Click an invoice to open it. The dropdown sets the status, Edit changes it and Print saves it as a PDF."
+  },
+  {
+   "id": "expenses",
+   "steps": [
+    {
+     "click": "a[href=\"/admin/uitgaven\"]"
+    },
+    {
+     "wait": 4500
+    },
+    {
+     "click": "tr:has-text(\"Programmeerapparaat\") button"
+    },
+    {
+     "wait": 5000
+    },
+    {
+     "press": "Escape"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "nl": "Onder Uitgaven komen bonnetjes en kosten binnen, ook de bonnetjes van monteurs via Telegram. Klik op de drie puntjes om een uitgave goed te keuren of af te wijzen.",
+   "en": "Under Expenses receipts and costs come in, including mechanics' receipts via Telegram. Click the three dots to approve or reject an expense.",
+   "chapter": "Uitgaven",
+   "chapterNo": 3
+  },
+  {
+   "id": "bank",
+   "steps": [
+    {
+     "click": "a[href=\"/admin/bank/transacties\"]"
+    },
+    {
+     "wait": 6000
+    }
+   ],
+   "nl": "Onder Bank importeer je het bankafschrift. Bij elk ontvangen bedrag stelt Key24 de juiste klant voor. Klik op Boek, dan staat de betaling op de rekening van de klant. Met Apart zet je een bedrag opzij.",
+   "en": "Under Bank you import the bank statement. For every amount received Key24 suggests the right customer. Click Book and the payment goes on the customer's account. Set aside puts an amount aside.",
+   "chapter": "Bank",
+   "chapterNo": 4
+  },
+  {
+   "id": "accounts",
+   "steps": [
+    {
+     "click": "a[href=\"/admin/rekeningen\"]"
+    },
+    {
+     "wait": 9000
+    }
+   ],
+   "nl": "Onder Debiteuren en crediteuren zie je per klant hoeveel er openstaat en hoe lang al. Zo weet je precies wie je moet bellen.",
+   "en": "Under Debtors and creditors you see per customer how much is open and for how long. So you know exactly whom to call.",
+   "chapter": "Debiteuren",
+   "chapterNo": 5
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Koppel elke week je bankafschrift. Stuur een herinnering zodra een factuur te laat is. En keur bonnetjes meteen goed of af.",
+   "en": "Three tips. Match your bank statement every week. Send a reminder as soon as an invoice is overdue. And approve or reject receipts straight away.",
+   "chapter": "Drie tips",
+   "chapterNo": 6,
+   "heading": "Drie tips voor geld.",
+   "items": [
+    "Elke week het bankafschrift koppelen.",
+    "Herinnering bij een te late factuur.",
+    "Bonnetjes meteen keuren."
+   ],
+   "headingEn": "Three tips for money.",
+   "itemsEn": [
+    "Match the bank statement weekly.",
+    "Reminder for an overdue invoice.",
+    "Review receipts straight away."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat. Houd je facturen bij, keur uitgaven goed, en koppel betalingen via de bank.",
+   "en": "In short. Keep track of your invoices, approve expenses, and match payments via the bank.",
+   "heading": "Samengevat",
+   "items": [
+    "Facturen bijhouden.",
+    "Uitgaven keuren.",
+    "Betalingen koppelen."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Track invoices.",
+    "Review expenses.",
+    "Match payments."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Tot de volgende video:",
+   "en": "See you in the next video:"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "voice": true,
+   "voiceAt": 0,
+   "nl": "Volgende video: rapporten.",
+   "en": "Next video: reports.",
+   "seconds": 3.8
+  }
+ ]
+}
