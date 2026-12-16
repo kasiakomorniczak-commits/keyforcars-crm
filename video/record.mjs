@@ -14,7 +14,8 @@ if (!slug) throw new Error('usage: node video/record.mjs <slug> [--live]');
 const live = flags.includes('--live');
 const base = process.env.VIDEO_BASE ?? 'http://127.0.0.1:3017';
 const script = JSON.parse(readFileSync(`video/scripts/${slug}.json`, 'utf8'));
-const brand = { purple: '#541554', purpleHover: '#421043', lilac: '#ead7eb', ...script.brand, css: script.css ?? '', swaps: script.swaps ?? [] }; // `swaps`: [from, to] pairs for this film, whole text only (e.g. an untranslated button) // `css`: extra rules for this film, e.g. hide a setup panel
+// `partialSwaps`: [from, to] pairs replaced anywhere inside a text (e.g. demo supplier names)
+const brand = { purple: '#541554', purpleHover: '#421043', lilac: '#ead7eb', ...script.brand, css: script.css ?? '', swaps: script.swaps ?? [], partial: script.partialSwaps ?? [] }; // `swaps`: [from, to] pairs for this film, whole text only (e.g. an untranslated button) // `css`: extra rules for this film, e.g. hide a setup panel
 const out = `video/out/${slug}`;
 mkdirSync(out, { recursive: true });
 // Record outside the project: the Next.js dev server watches the project folder and reloads the page when files change in it, which wipes the form mid-take.
@@ -122,6 +123,7 @@ await page.addInitScript((b) => {
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       for (const [from, to] of swaps) if (node.nodeValue.includes(from)) node.nodeValue = node.nodeValue.replace(from, to);
       for (const [from, to] of b.swaps) if (node.nodeValue.trim() === from) node.nodeValue = node.nodeValue.replace(from, to);
+      for (const [from, to] of b.partial) if (node.nodeValue.includes(from)) node.nodeValue = node.nodeValue.split(from).join(to);
     }
   }, 150), seen ? 2000 : 4000);
 }, brand);

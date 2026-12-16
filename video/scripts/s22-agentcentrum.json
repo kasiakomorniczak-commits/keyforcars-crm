@@ -1,0 +1,155 @@
+{
+ "slug": "s22-agentcentrum",
+ "title": {
+  "nl": "Agentcentrum: gesprekken van de AI-assistent",
+  "en": "Agent centre: conversations of the AI assistant"
+ },
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "swaps": [
+  [
+   "agent_0001m7vdzmrzex4vme666p48cz1b",
+   "Key24 WhatsApp-assistent"
+  ],
+  [
+   "agent_5701m7vas3qtfbhrq9t76dys1m9z",
+   "Key24 Telefoonassistent"
+  ],
+  [
+   "ElevenLabs-gesprekken",
+   "Agentcentrum"
+  ],
+  [
+   "De geïmporteerde geschiedenis is beschikbaar. Voor synchronisatie is een alleen-lezen ElevenLabs API-sleutel nodig.",
+   ""
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "avatar",
+   "nl": "Welkom bij Key24.",
+   "tail": {
+    "nl": "Vandaag gaat het over het Agentcentrum, de gesprekken van je assistenten.",
+    "en": "Today is about the agent centre, the conversations of your AI assistants."
+   },
+   "en": "Welcome to Key24."
+  },
+  {
+   "id": "overview",
+   "url": "/admin/bot-conversations?channel=phone",
+   "trim": 5.0,
+   "steps": [
+    {
+     "wait": 9000
+    }
+   ],
+   "nl": "Onder Agentcentrum zie je alle gesprekken die de AI-assistent aan de telefoon en via WhatsApp heeft gevoerd. Bovenaan staat hoeveel gesprekken er waren, hoeveel geslaagd zijn en hoe vaak een product is aanbevolen.",
+   "en": "Under Agent centre you see all conversations the AI assistant had on the phone and via WhatsApp. At the top you see how many conversations there were, how many succeeded and how often a product was recommended.",
+   "chapter": "Overzicht",
+   "chapterNo": 1
+  },
+  {
+   "id": "detail",
+   "steps": [
+    {
+     "click": "a:has-text(\"Niet geslaagd\")"
+    },
+    {
+     "wait": 5000
+    }
+   ],
+   "nl": "Klik links op een gesprek. Rechts zie je het nummer van de klant en of het probleem is opgelost. Je ziet ook of er een product is aanbevolen, en of het gesprek naar een technicus is doorgezet.",
+   "en": "Click a conversation on the left. On the right you see the customer's number, whether the problem was solved, whether a product was recommended and whether the call was passed to a technician.",
+   "chapter": "Een gesprek",
+   "chapterNo": 2
+  },
+  {
+   "id": "transcript",
+   "steps": [
+    {
+     "scroll": "text=Transcript"
+    },
+    {
+     "wait": 5000
+    }
+   ],
+   "nl": "Daaronder staat een korte samenvatting en het hele gesprek, woord voor woord. Zo zie je precies waar het misging.",
+   "en": "Below that is a short summary and the whole conversation, word for word. That way you see exactly where it went wrong."
+  },
+  {
+   "id": "whatsapp",
+   "steps": [
+    {
+     "scrollTop": true
+    },
+    {
+     "click": "a:has-text(\"WhatsApp-gesprekken\")"
+    },
+    {
+     "wait": 5500
+    }
+   ],
+   "nl": "Onder WhatsApp-gesprekken zie je hetzelfde voor de WhatsApp-assistent. Met de knoppen bovenaan kies je één assistent. Onder Alle botgesprekken staat alles bij elkaar.",
+   "en": "Under WhatsApp conversations you see the same for the WhatsApp assistant. With the buttons at the top you pick one assistant. All bot conversations shows everything together.",
+   "chapter": "WhatsApp",
+   "chapterNo": 3
+  },
+  {
+   "id": "tips",
+   "type": "card",
+   "nl": "Drie tips. Lees elke dag de gesprekken die niet geslaagd zijn. Bel die klanten zelf terug. En controleer of het aanbevolen product klopt.",
+   "en": "Three tips. Read the unsuccessful conversations every day. Call those customers back yourself. And check whether the recommended product is right.",
+   "chapter": "Drie tips",
+   "chapterNo": 4,
+   "heading": "Drie tips voor het Agentcentrum.",
+   "items": [
+    "Lees elke dag de niet geslaagde gesprekken.",
+    "Bel die klanten zelf terug.",
+    "Controleer het aanbevolen product."
+   ],
+   "headingEn": "Three tips for the agent centre.",
+   "itemsEn": [
+    "Read the unsuccessful conversations daily.",
+    "Call those customers back yourself.",
+    "Check the recommended product."
+   ]
+  },
+  {
+   "id": "summary",
+   "type": "card",
+   "nl": "Samengevat. Bekijk hoe de assistent het doet, lees het transcript, en help de klant verder waar het misging.",
+   "en": "In short. See how the assistant is doing, read the transcript, and help the customer where it went wrong.",
+   "heading": "Samengevat",
+   "items": [
+    "Bekijk de resultaten.",
+    "Lees het transcript.",
+    "Help de klant verder."
+   ],
+   "headingEn": "In short",
+   "itemsEn": [
+    "Check the results.",
+    "Read the transcript.",
+    "Help the customer further."
+   ]
+  },
+  {
+   "id": "bye",
+   "type": "avatar",
+   "nl": "Tot de volgende video:",
+   "en": "See you in the next video:"
+  },
+  {
+   "id": "end",
+   "type": "endcard",
+   "voice": true,
+   "voiceAt": 0,
+   "nl": "Volgende video: gesprekken.",
+   "en": "Next video: conversations.",
+   "seconds": 3.8
+  }
+ ],
+ "css": "h1.text-2xl{font-size:0!important} h1.text-2xl::before{content:'Agentcentrum';font-size:1.5rem;line-height:2rem}"
+}
