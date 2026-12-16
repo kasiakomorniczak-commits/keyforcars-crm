@@ -1,0 +1,66 @@
+{
+ "slug": "s26-webshop-sync",
+ "title": { "nl": "Webshop-sync: voorraad naar je webshops", "en": "Webshop sync: stock to your webshops" },
+ "viewport": { "width": 1920, "height": 1080 },
+ "partialSwaps": [["keyforcars.nl", "key24.nl"]],
+ "scenes": [
+  {
+   "id": "intro", "type": "avatar", "nl": "Welkom bij Key24.", "en": "Welcome to Key24.",
+   "tail": {"nl": "Vandaag gaat het over de webshop sync, zo gaat je voorraad naar je webshops.", "en": "Today is about webshop sync, how your stock goes to your webshops."}
+  },
+  {
+   "id": "overview", "url": "/admin/webshop-sync", "trim": 5.0,
+   "steps": [ { "wait": 9000 } ],
+   "nl": "Onder Webshop-sync, Sync-status, zie je hoe de voorraad naar je webshops gaat. De voorraad in Key24 is leidend. Na elke verkoop, telling of ontvangst krijgt elke webshop vanzelf het juiste aantal.",
+   "en": "Under Webshop sync, Sync status, you see how stock goes to your webshops. The stock in Key24 leads. After every sale, count or receipt each webshop gets the right quantity automatically.",
+   "chapter": "Overzicht", "chapterNo": 1
+  },
+  {
+   "id": "shops",
+   "steps": [ { "wait": 6000 } ],
+   "nl": "Per webshop zie je wanneer de laatste push was en hoeveel producten gekoppeld zijn. Zonder API-sleutel staat een webshop uit.",
+   "en": "Per webshop you see when the last push was and how many products are linked. Without an API key a webshop is off."
+  },
+  {
+   "id": "queue",
+   "steps": [ { "scroll": "text=Laatste runs" }, { "wait": 5000 } ],
+   "nl": "Onder Wachtrij staan de artikelen die nog naar de webshop moeten. Met Eén artikel nu pushen stuur je één artikel meteen. Onder Laatste runs zie je wat er is bijgewerkt en of er fouten waren.",
+   "en": "Queue lists the items that still have to go to the webshop. Push one item now sends one item straight away. Latest runs shows what was updated and whether there were errors.",
+   "chapter": "Wachtrij en runs", "chapterNo": 2
+  },
+  {
+   "id": "links",
+   "steps": [ { "scrollTop": true }, { "click": "a[href=\"/admin/webshop-sync/koppelingen\"]" }, { "wait": 6000 } ],
+   "nl": "Onder Koppelingen hoort elk webshopproduct bij precies één artikel. Bij Aandacht nodig staan producten zonder artikel, dubbele producten en producten zonder voorraadbeheer.",
+   "en": "Under Links each webshop product belongs to exactly one item. Needs attention lists products without an item, duplicates and products without stock management.",
+   "chapter": "Koppelingen", "chapterNo": 3
+  },
+  {
+   "id": "link",
+   "steps": [ { "click": "tr:has-text(\"ALRK03\") button:has-text(\"Koppel\")" }, { "wait": 4000 } ],
+   "nl": "Mist er een artikel of is een product dubbel, vul dan de artikelcode in en klik op Koppel. Die koppeling blijft staan, ook na verversen.",
+   "en": "If an item is missing or a product is a duplicate, enter the item code and click Link. That link stays, even after a refresh."
+  },
+  {
+   "id": "tips", "type": "card",
+   "nl": "Drie tips. Kijk elke week bij Aandacht nodig. Los fouten in de laatste runs meteen op. En geef een nieuw product in de webshop hetzelfde artikelnummer als in Key24.",
+   "en": "Three tips. Check Needs attention every week. Fix errors in the latest runs straight away. And give a new webshop product the same SKU as in Key24.",
+   "chapter": "Drie tips", "chapterNo": 4,
+   "heading": "Drie tips voor de webshop-sync.",
+   "items": ["Elke week Aandacht nodig bekijken.", "Fouten meteen oplossen.", "Zelfde artikelnummer als in Key24."],
+   "headingEn": "Three tips for webshop sync.",
+   "itemsEn": ["Check Needs attention weekly.", "Fix errors straight away.", "Same SKU as in Key24."]
+  },
+  {
+   "id": "summary", "type": "card",
+   "nl": "Samengevat. Key24 is leidend voor de voorraad, de wachtrij stuurt de aantallen door, en elke koppeling hoort bij één artikel.",
+   "en": "In short. Key24 leads the stock, the queue sends the quantities on, and every link belongs to one item.",
+   "heading": "Samengevat",
+   "items": ["Key24 is leidend.", "De wachtrij stuurt door.", "Eén koppeling per artikel."],
+   "headingEn": "In short",
+   "itemsEn": ["Key24 leads.", "The queue sends on.", "One link per item."]
+  },
+  { "id": "bye", "type": "avatar", "nl": "Tot de volgende video:", "en": "See you in the next video:" },
+  { "id": "end", "type": "endcard", "voice": true, "voiceAt": 0, "nl": "Volgende video: instellingen en medewerkers.", "en": "Next video: settings and staff.", "seconds": 3.8 }
+ ]
+}
