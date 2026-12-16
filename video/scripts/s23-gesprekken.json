@@ -1,0 +1,67 @@
+{
+ "slug": "s23-gesprekken",
+ "title": { "nl": "Gesprekken: alle klantcontact op één plek", "en": "Conversations: all customer contact in one place" },
+ "viewport": { "width": 1920, "height": 1080 },
+ "swaps": [["Lisa Bakker", "Lotte Bakker"]],
+ "scenes": [
+  {
+   "id": "intro", "type": "avatar", "nl": "Welkom bij Key24.", "en": "Welcome to Key24.",
+   "tail": {"nl": "Vandaag gaat het over Gesprekken, al het contact met je klanten op één plek.", "en": "Today is about Conversations, all contact with your customers in one place."}
+  },
+  {
+   "id": "overview", "url": "/admin/gesprekken", "trim": 5.0,
+   "steps": [ { "wait": 9000 } ],
+   "nl": "Onder Gesprekken staan alle gesprekken met klanten bij elkaar. Telefoon, WhatsApp, e-mail en de chat op de website. Bovenaan zie je per kanaal hoeveel gesprekken er nog ongelezen zijn.",
+   "en": "Under Conversations all customer conversations are together. Phone, WhatsApp, email and the website chat. At the top you see per channel how many conversations are still unread.",
+   "chapter": "Overzicht", "chapterNo": 1
+  },
+  {
+   "id": "filter",
+   "steps": [ { "click": "text=Telefoon" }, { "wait": 2500 }, { "click": "text=/Mislukt/" }, { "wait": 3500 } ],
+   "nl": "Klik op een kanaal om alleen die gesprekken te zien. Met Gelukt en Mislukt zie je meteen welke klanten nog geholpen moeten worden. Met de knoppen Leads, Webshop en Overig kies je het soort gesprek.",
+   "en": "Click a channel to see only those conversations. With Successful and Failed you see straight away which customers still need help. The Leads, Webshop and Other buttons choose the kind of conversation.",
+   "chapter": "Kanalen en filters", "chapterNo": 2
+  },
+  {
+   "id": "thread",
+   "steps": [ { "click": "text=Ricardo Silva" }, { "wait": 2500 }, { "click": "button:has-text(\"Volledig transcript openen\")" }, { "wait": 5000 } ],
+   "nl": "Klik op een gesprek. Bovenaan staat een kort verslag. Met Volledig transcript openen lees je het hele gesprek terug.",
+   "en": "Click a conversation. At the top is a short report. Open full transcript lets you read the whole conversation.",
+   "chapter": "Een gesprek", "chapterNo": 3
+  },
+  {
+   "id": "profile",
+   "steps": [ { "click": "button:has-text(\"Transcript sluiten\")" }, { "wait": 1000 }, { "click": "button[aria-label=\"Meer acties\"]" }, { "wait": 1500 }, { "click": "text=Klantgegevens" }, { "wait": 5000 } ],
+   "nl": "Rechtsboven bel je de klant of stuur je een WhatsApp. Onder de drie puntjes vind je de klantgegevens, zoals de auto, de dienst en of er al een afspraak staat.",
+   "en": "Top right you call the customer or send a WhatsApp. Under the three dots you find the customer details, such as the car, the service and whether an appointment is booked."
+  },
+  {
+   "id": "note",
+   "steps": [ { "press": "Escape" }, { "wait": 1200 }, { "click": "text=Interne notitie" }, { "wait": 1000 }, { "fill": ["textarea", "Teruggebeld, type sleutel nagevraagd. Komt vrijdag langs."] }, { "wait": 800 }, { "click": "button:has-text(\"Notitie opslaan\")" }, { "wait": 3000 } ],
+   "nl": "Onder Antwoord typ je een bericht, dat opent in WhatsApp. Onder Interne notitie schrijf je iets voor je collega's. De notitie komt bij de lead te staan en de klant ziet hem niet.",
+   "en": "Under Reply you type a message, which opens in WhatsApp. Under Internal note you write something for your colleagues. The note is saved with the lead and the customer does not see it.",
+   "chapter": "Antwoord en notitie", "chapterNo": 4
+  },
+  {
+   "id": "tips", "type": "card",
+   "nl": "Drie tips. Begin elke dag bij de mislukte gesprekken. Bel die klanten zelf terug. En schrijf na elk gesprek een interne notitie.",
+   "en": "Three tips. Start every day with the failed conversations. Call those customers back yourself. And write an internal note after every conversation.",
+   "chapter": "Drie tips", "chapterNo": 5,
+   "heading": "Drie tips voor gesprekken.",
+   "items": ["Begin bij de mislukte gesprekken.", "Bel die klanten zelf terug.", "Na elk gesprek een notitie."],
+   "headingEn": "Three tips for conversations.",
+   "itemsEn": ["Start with the failed conversations.", "Call those customers back yourself.", "A note after every conversation."]
+  },
+  {
+   "id": "summary", "type": "card",
+   "nl": "Samengevat. Alle gesprekken op één plek, filter op kanaal en resultaat, en leg afspraken vast in een notitie.",
+   "en": "In short. All conversations in one place, filter by channel and result, and record agreements in a note.",
+   "heading": "Samengevat",
+   "items": ["Alles op één plek.", "Filter op kanaal en resultaat.", "Afspraken in een notitie."],
+   "headingEn": "In short",
+   "itemsEn": ["Everything in one place.", "Filter by channel and result.", "Agreements in a note."]
+  },
+  { "id": "bye", "type": "avatar", "nl": "Tot de volgende video:", "en": "See you in the next video:" },
+  { "id": "end", "type": "endcard", "voice": true, "voiceAt": 0, "nl": "Volgende video: geld.", "en": "Next video: money.", "seconds": 3.8 }
+ ]
+}
