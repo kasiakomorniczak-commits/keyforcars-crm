@@ -1,0 +1,197 @@
+{
+  "slug": "s27-instellingen-medewerkers",
+  "title": {
+    "nl": "Instellingen en medewerkers",
+    "en": "Settings and staff"
+  },
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "css": "code{display:none!important} input[readonly]{color:transparent!important;text-shadow:0 0 7px rgba(0,0,0,.55)}",
+  "swaps": [
+    [
+      "Een grijze naam betekent dat de instelling ontbreekt. Zet ze in Vercel onder Project → Settings → Environment Variables; een nieuwe waarde werkt pas na de eerstvolgende deploy.",
+      ""
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "avatar",
+      "nl": "Welkom bij Key24.",
+      "en": "Welcome to Key24.",
+      "tail": {
+        "nl": "Vandaag gaat het over instellingen en medewerkers.",
+        "en": "Today is about settings and staff."
+      }
+    },
+    {
+      "id": "settings",
+      "url": "/admin/instellingen",
+      "trim": 5.0,
+      "steps": [
+        {
+          "wait": 9000
+        }
+      ],
+      "nl": "Onder Instellingen zie je welke koppelingen actief zijn, zoals de lead-melding via Telegram, e-mail, WhatsApp, advertenties en betalingen. Bij elke koppeling staat of hij actief is of uit.",
+      "en": "Under Settings you see which connections are active, such as the lead alert via Telegram, email, WhatsApp, ads and payments. Each connection shows whether it is active or off.",
+      "chapter": "Koppelingen",
+      "chapterNo": 1
+    },
+    {
+      "id": "warning",
+      "steps": [
+        {
+          "wait": 3000
+        },
+        {
+          "scroll": "text=Betalingen"
+        },
+        {
+          "wait": 3000
+        }
+      ],
+      "nl": "Zie je bovenaan een rode melding, dan krijgt niemand bericht van nieuwe leads. Laat dan meteen de lead-melding of de e-mail instellen.",
+      "en": "If you see a red warning at the top, nobody is notified of new leads. Have the lead alert or the email set up straight away."
+    },
+    {
+      "id": "staff",
+      "steps": [
+        {
+          "scrollTop": true
+        },
+        {
+          "click": "a[href=\"/admin/instellingen/medewerkers\"]"
+        },
+        {
+          "wait": 5000
+        }
+      ],
+      "nl": "Onder Medewerkers zie je wie mag inloggen en wat die persoon mag zien. Alleen de eigenaar nodigt nieuwe medewerkers uit.",
+      "en": "Under Staff you see who can log in and what that person may see. Only the owner invites new staff.",
+      "chapter": "Medewerkers",
+      "chapterNo": 2
+    },
+    {
+      "id": "invite",
+      "steps": [
+        {
+          "fill": [
+            "input[type=email]",
+            "jan@key24.nl"
+          ]
+        },
+        {
+          "wait": 600
+        },
+        {
+          "select": [
+            "select",
+            {
+              "label": "Magazijn"
+            }
+          ]
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "click": "button:has-text(\"Uitnodigen\")"
+        },
+        {
+          "wait": 4500
+        }
+      ],
+      "nl": "Vul het e-mailadres in en kies een rol. Klik op Uitnodigen. Je krijgt een eenmalige link, die stuur je zelf naar de medewerker, bijvoorbeeld via WhatsApp.",
+      "en": "Enter the email address and choose a role. Click Invite. You get a one-time link that you send to the employee yourself, for example via WhatsApp."
+    },
+    {
+      "id": "roles",
+      "steps": [
+        {
+          "scroll": "text=Wat elke rol mag"
+        },
+        {
+          "wait": 5000
+        }
+      ],
+      "nl": "Onderaan staat wat elke rol mag. Kantoor doet alles behalve medewerkers beheren. Magazijn doet voorraad, kassa en retouren. Inpak doet alleen de picklijst en verzenden, zonder prijzen.",
+      "en": "At the bottom you see what each role may do. Office does everything except managing staff. Warehouse does stock, till and returns. Packing only does the pick list and shipping, without prices.",
+      "chapter": "Rollen",
+      "chapterNo": 3
+    },
+    {
+      "id": "period",
+      "steps": [
+        {
+          "scrollTop": true
+        },
+        {
+          "click": "a[href=\"/admin/instellingen/periode\"]"
+        },
+        {
+          "wait": 12000
+        }
+      ],
+      "nl": "Onder Periode afsluiten sluit je een maand af. Daarna kan niemand meer iets boeken of wijzigen tot en met die datum. Een correctie boek je dan gewoon op vandaag.",
+      "en": "Under Close period you close a month. After that nobody can book or change anything up to that date. A correction is then simply booked on today.",
+      "chapter": "Periode afsluiten",
+      "chapterNo": 4
+    },
+    {
+      "id": "tips",
+      "type": "card",
+      "nl": "Drie tips. Geef iedereen de laagste rol die nodig is. Zet een account meteen uit als iemand vertrekt. En sluit elke maand af zodra de boekhouding klopt.",
+      "en": "Three tips. Give everyone the lowest role they need. Disable an account straight away when someone leaves. And close every month once the books are right.",
+      "chapter": "Drie tips",
+      "chapterNo": 5,
+      "heading": "Drie tips voor instellingen.",
+      "items": [
+        "De laagste rol die nodig is.",
+        "Account uit bij vertrek.",
+        "Elke maand afsluiten."
+      ],
+      "headingEn": "Three tips for settings.",
+      "itemsEn": [
+        "The lowest role needed.",
+        "Disable accounts on leaving.",
+        "Close every month."
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "card",
+      "nl": "Samengevat. Controleer je koppelingen, nodig medewerkers uit met de juiste rol, en sluit elke maand af.",
+      "en": "In short. Check your connections, invite staff with the right role, and close every month.",
+      "heading": "Samengevat",
+      "items": [
+        "Koppelingen controleren.",
+        "Medewerkers met de juiste rol.",
+        "Elke maand afsluiten."
+      ],
+      "headingEn": "In short",
+      "itemsEn": [
+        "Check connections.",
+        "Staff with the right role.",
+        "Close every month."
+      ]
+    },
+    {
+      "id": "bye",
+      "type": "avatar",
+      "nl": "Tot de volgende video:",
+      "en": "See you in the next video:"
+    },
+    {
+      "id": "end",
+      "type": "endcard",
+      "voice": true,
+      "voiceAt": 0,
+      "nl": "Volgende video: het dashboard.",
+      "en": "Next video: the dashboard.",
+      "seconds": 3.8
+    }
+  ]
+}
