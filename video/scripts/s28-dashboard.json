@@ -1,0 +1,155 @@
+{
+  "slug": "s28-dashboard",
+  "title": {
+    "nl": "Dashboard en eigenaarsoverzicht",
+    "en": "Dashboard and owner overview"
+  },
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "swaps": [
+    [
+      "Proefversie met voorbeeldbestellingen: echte producten en prijzen uit de webshops, verzonnen aantallen. In de echte versie komen hier de bestellingen van keyforcars.nl en klapsleutels.nl binnen.",
+      ""
+    ]
+  ],
+  "partialSwaps": [
+    [
+      "keyforcars.nl",
+      "key24.nl"
+    ]
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "avatar",
+      "nl": "Welkom bij Key24.",
+      "en": "Welcome to Key24.",
+      "tail": {
+        "nl": "In deze laatste video gaat het over het dashboard en het eigenaarsoverzicht.",
+        "en": "This last video is about the dashboard and the owner overview."
+      }
+    },
+    {
+      "id": "dashboard",
+      "url": "/admin/overzicht",
+      "trim": 5.0,
+      "steps": [
+        {
+          "wait": 9000
+        }
+      ],
+      "nl": "Het Dashboard zie je als eerste na het inloggen. Bovenaan staan de bestellingen, de omzet, de verkochte stuks en hoeveel bestellingen nog op betaling wachten.",
+      "en": "The dashboard is the first thing you see after logging in. At the top are the orders, the revenue, the units sold and how many orders are still waiting for payment.",
+      "chapter": "Dashboard",
+      "chapterNo": 1
+    },
+    {
+      "id": "period",
+      "steps": [
+        {
+          "click": "a[href=\"/admin/overzicht?webshop=7\"]"
+        },
+        {
+          "wait": 4500
+        }
+      ],
+      "nl": "Rechtsboven kies je vandaag, zeven dagen, dertig dagen of negentig dagen. Onder elk cijfer zie je het verschil met de vorige periode.",
+      "en": "Top right you choose today, seven, thirty or ninety days. Under every figure you see the difference with the previous period."
+    },
+    {
+      "id": "lists",
+      "steps": [
+        {
+          "scroll": "text=Best verkocht"
+        },
+        {
+          "wait": 5500
+        }
+      ],
+      "nl": "Daaronder zie je de omzet per dag en per webshop, de best verkochte artikelen en wat al negentig dagen niet verkocht is. Bestel die artikelen niet bij voordat je ze hebt geteld.",
+      "en": "Below you see revenue per day and per webshop, the best sellers and what has not sold for ninety days. Do not reorder those items before counting them.",
+      "chapter": "Verkoop en voorraad",
+      "chapterNo": 2
+    },
+    {
+      "id": "owner",
+      "steps": [
+        {
+          "scrollTop": true
+        },
+        {
+          "click": "a[href=\"/admin/rapporten/eigenaar\"]"
+        },
+        {
+          "wait": 7000
+        }
+      ],
+      "nl": "Onder Eigenaarsoverzicht zie je de omzet en de brutowinst van vandaag, deze week en deze maand. Daaronder staan de voorraadwaarde, de tekorten, open inkooporders en open webshopbestellingen.",
+      "en": "Under Owner overview you see revenue and gross profit for today, this week and this month. Below are the stock value, shortages, open purchase orders and open webshop orders.",
+      "chapter": "Eigenaarsoverzicht",
+      "chapterNo": 3
+    },
+    {
+      "id": "owner2",
+      "steps": [
+        {
+          "scroll": "text=Top 10 deze maand"
+        },
+        {
+          "wait": 5000
+        }
+      ],
+      "nl": "Rechts zie je de kassa per contant en pin. Onderaan staan de tien best verkochte artikelen van deze maand en de omzet per kanaal.",
+      "en": "On the right you see the till per cash and card. At the bottom are this month's ten best sellers and revenue per channel."
+    },
+    {
+      "id": "tips",
+      "type": "card",
+      "nl": "Drie tips. Open elke ochtend het Dashboard. Kijk aan het eind van de week naar het Eigenaarsoverzicht. En klik door op een cijfer dat afwijkt.",
+      "en": "Three tips. Open the dashboard every morning. Look at the owner overview at the end of the week. And click through on a figure that stands out.",
+      "chapter": "Drie tips",
+      "chapterNo": 4,
+      "heading": "Drie tips voor het dashboard.",
+      "items": [
+        "Elke ochtend het Dashboard.",
+        "Elke week het Eigenaarsoverzicht.",
+        "Klik door op afwijkingen."
+      ],
+      "headingEn": "Three tips for the dashboard.",
+      "itemsEn": [
+        "The dashboard every morning.",
+        "The owner overview every week.",
+        "Click through on outliers."
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "card",
+      "nl": "Samengevat. Het Dashboard voor elke dag, het Eigenaarsoverzicht voor de grote lijn, en klik door voor de details.",
+      "en": "In short. The dashboard for every day, the owner overview for the big picture, and click through for the details.",
+      "heading": "Samengevat",
+      "items": [
+        "Dashboard voor elke dag.",
+        "Eigenaarsoverzicht voor de grote lijn.",
+        "Klik door voor details."
+      ],
+      "headingEn": "In short",
+      "itemsEn": [
+        "Dashboard for every day.",
+        "Owner overview for the big picture.",
+        "Click through for details."
+      ]
+    },
+    {
+      "id": "end",
+      "type": "endcard",
+      "voice": true,
+      "voiceAt": 1.2,
+      "nl": "Dit was de laatste video. Veel succes met Key24!",
+      "en": "This was the last video. Good luck with Key24!",
+      "seconds": 4.5
+    }
+  ]
+}
