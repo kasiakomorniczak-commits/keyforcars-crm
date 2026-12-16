@@ -12,7 +12,7 @@ set -euo pipefail
 slug=$1 clip=$2 s0=$3 s1=$4 full=$5 split=$6
 dir=video/out/$slug/nl
 # Where the narrator's "video" ends: the start of the pause before the split.
-head_end=$(ffmpeg -v info -t "$split" -i "$full" -af silencedetect=noise=-40dB:d=0.05 -f null - 2>&1 | grep -o 'silence_start: [0-9.]*' | tail -1 | cut -d' ' -f2)
+head_end=$(ffmpeg -v info -t "$split" -i "$full" -af silencedetect=noise=${BYE_DB:--40}dB:d=0.05 -f null - 2>&1 | grep -o 'silence_start: [0-9.]*' | tail -1 | cut -d' ' -f2)
 f=$(echo "scale=4; $head_end / ($s1 - $s0)" | bc)            # stretch of Lisa's lips to fit the new words
 lead=$(echo "scale=3; $s0 * $f" | bc)
 len=$(echo "scale=3; ($s1 + 0.04) * $f" | bc)

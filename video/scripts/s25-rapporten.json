@@ -1,0 +1,80 @@
+{
+ "slug": "s25-rapporten",
+ "title": { "nl": "Rapporten: je cijfers per onderwerp", "en": "Reports: your figures per topic" },
+ "viewport": { "width": 1920, "height": 1080 },
+ "swaps": [["hero_wizard", "Website wizard"], ["hero_form", "Websiteformulier"], ["kenteken_form", "Kentekenformulier"], ["city_form", "Stadspagina"], ["contact_form", "Contactformulier"], ["webshop_service", "Webshop"], ["phone", "Telefoon"], ["whatsapp", "WhatsApp"], ["agent", "Belagent"], ["other", "Overig"], ["success", "Geslaagd"], ["failure", "Niet geslaagd"], ["kfc-demo-google", "Google Ads"], ["ElevenLabs-tegoed", "Spraaktegoed"], ["Zet ELEVENLABS_API_KEY; dan verschijnt het tegoed hier vanzelf.", ""]],
+ "partialSwaps": [["keyforcars.nl", "key24.nl"]],
+ "scenes": [
+  {
+   "id": "intro", "type": "avatar", "nl": "Welkom bij Key24.", "en": "Welcome to Key24.",
+   "tail": {"nl": "Vandaag gaat het over rapporten, je cijfers per onderwerp.", "en": "Today is about reports, your figures per topic."}
+  },
+  {
+   "id": "overview", "url": "/admin/rapporten", "trim": 5.0,
+   "steps": [ { "wait": 9000 } ],
+   "nl": "Onder Rapporten, Alle rapporten, staat alles op één plek. Kies bovenaan een onderwerp en rechts een periode. Op Verkoop zie je wat je hebt gefactureerd, wat al betaald is en wat nog openstaat.",
+   "en": "Under Reports, All reports, everything is in one place. Pick a topic at the top and a period on the right. Sales shows what you invoiced, what is paid and what is still open.",
+   "chapter": "Overzicht", "chapterNo": 1
+  },
+  {
+   "id": "period",
+   "steps": [ { "click": "a[href*=\"dagen=90\"]" }, { "wait": 4500 } ],
+   "nl": "Klik op negentig dagen voor een langere periode. Zo zie je of de omzet groeit.",
+   "en": "Click ninety days for a longer period. That way you see whether revenue grows."
+  },
+  {
+   "id": "leads",
+   "steps": [ { "click": "a[href*=\"tab=leads\"]" }, { "wait": 5000 } ],
+   "nl": "Op Leads zie je hoeveel aanvragen er binnenkwamen, hoe snel je reageerde en hoeveel leads nooit zijn opgevolgd. Daaronder zie je uit welke bron de leads komen.",
+   "en": "Leads shows how many requests came in, how quickly you responded and how many leads were never followed up. Below you see which source the leads come from.",
+   "chapter": "Leads", "chapterNo": 2
+  },
+  {
+   "id": "webshop",
+   "steps": [ { "click": "a[href*=\"tab=webshop\"]" }, { "wait": 4500 } ],
+   "nl": "Op Webshop zie je de betaalde bestellingen en de omzet per dag en per webshop.",
+   "en": "Webshop shows the paid orders and the revenue per day and per webshop.",
+   "chapter": "Webshop en voorraad", "chapterNo": 3
+  },
+  {
+   "id": "stock",
+   "steps": [ { "click": "a[href*=\"tab=voorraad\"]" }, { "wait": 4500 } ],
+   "nl": "Op Voorraad zie je hoeveel stuks je hebt, wat de voorraad waard is en hoeveel artikelen onder het minimum zitten.",
+   "en": "Stock shows how many units you have, what the stock is worth and how many items are below the minimum."
+  },
+  {
+   "id": "ai",
+   "steps": [ { "click": "a[href*=\"tab=ai\"]" }, { "wait": 4500 } ],
+   "nl": "Op Gesprekken en AI zie je hoeveel gesprekken de assistenten voerden en hoeveel daarvan geslaagd zijn.",
+   "en": "Conversations and AI shows how many conversations the assistants had and how many succeeded.",
+   "chapter": "Gesprekken en marketing", "chapterNo": 4
+  },
+  {
+   "id": "marketing",
+   "steps": [ { "click": "a[href*=\"tab=marketing\"]" }, { "wait": 6000 } ],
+   "nl": "Op Marketing zie je je advertentiekosten, het aantal klikken en hoeveel klikken verdacht zijn. Onder elke grafiek staan links naar de uitgebreide rapporten.",
+   "en": "Marketing shows your ad spend, the number of clicks and how many clicks are suspicious. Below every chart are links to the detailed reports."
+  },
+  {
+   "id": "tips", "type": "card",
+   "nl": "Drie tips. Kijk elke maandag naar de cijfers van vorige week. Vergelijk dertig met negentig dagen. En let op leads die nooit zijn opgevolgd.",
+   "en": "Three tips. Look at last week's figures every Monday. Compare thirty with ninety days. And watch for leads that were never followed up.",
+   "chapter": "Drie tips", "chapterNo": 5,
+   "heading": "Drie tips voor rapporten.",
+   "items": ["Elke maandag de cijfers bekijken.", "Vergelijk 30 met 90 dagen.", "Let op leads zonder opvolging."],
+   "headingEn": "Three tips for reports.",
+   "itemsEn": ["Check the figures every Monday.", "Compare 30 with 90 days.", "Watch leads without follow-up."]
+  },
+  {
+   "id": "summary", "type": "card",
+   "nl": "Samengevat. Kies een onderwerp, kies een periode, en klik door naar de details.",
+   "en": "In short. Pick a topic, pick a period, and click through to the details.",
+   "heading": "Samengevat",
+   "items": ["Kies een onderwerp.", "Kies een periode.", "Klik door naar de details."],
+   "headingEn": "In short",
+   "itemsEn": ["Pick a topic.", "Pick a period.", "Click through to the details."]
+  },
+  { "id": "bye", "type": "avatar", "nl": "Tot de volgende video:", "en": "See you in the next video:" },
+  { "id": "end", "type": "endcard", "voice": true, "voiceAt": 0, "nl": "Volgende video: webshop-sync.", "en": "Next video: webshop sync.", "seconds": 3.8 }
+ ]
+}
